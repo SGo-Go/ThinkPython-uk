@@ -1,10 +1,15 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 5, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -86,6 +91,16 @@ with app.setup(hide_code=True):
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_04.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_06.py/wasm)
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
     # Умовні конструкції та рекурсія
 
     Головна тема цього розділу — інструкція `if`, яка виконує різний код залежно від стану програми.
@@ -93,7 +108,6 @@ def _():
 
     Спочатку познайомимося з трьома новими можливостями: оператором остачі від ділення, булевими виразами та логічними операторами.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -106,7 +120,6 @@ def _():
     Скільки це годин?
     Звичайне ділення повертає число з рухомою комою:
     """)
-    return
 
 
 @app.cell
@@ -121,7 +134,6 @@ def _():
     mo.md(r"""
     Години зазвичай не записують десятковим дробом. Цілочисельне ділення дає кількість повних годин, округлюючи результат униз:
     """)
-    return
 
 
 @app.cell
@@ -136,14 +148,12 @@ def _():
     mo.md(r"""
     Щоб знайти решту хвилин, можна відняти кількість хвилин у повних годинах:
     """)
-    return
 
 
 @app.cell
 def _(movie_hours, movie_minutes):
     movie_remainder = movie_minutes - movie_hours * 60
     movie_remainder
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,13 +161,11 @@ def _():
     mo.md(r"""
     Або скористатися **оператором остачі від ділення** `%`, який повертає остачу:
     """)
-    return
 
 
 @app.cell
 def _():
     105 % 60
-    return
 
 
 @app.cell(hide_code=True)
@@ -169,7 +177,6 @@ def _():
     Також можна дістати останню цифру або кілька останніх цифр числа.
     Наприклад, `x % 10` повертає останню цифру числа в десятковій системі, а `x % 100` — дві останні цифри.
     """)
-    return
 
 
 @app.cell
@@ -182,7 +189,6 @@ def _():
 @app.cell
 def _(digit_example):
     digit_example % 100
-    return
 
 
 @app.cell(hide_code=True)
@@ -191,7 +197,6 @@ def _():
     Нарешті, оператор остачі можна використовувати для **циклічного рахунку**.
     Наприклад, якщо подія починається об 11-й годині ранку й триває три години, оператор допоможе знайти час завершення.
     """)
-    return
 
 
 @app.cell
@@ -200,7 +205,6 @@ def _():
     event_duration = 3
     event_end = (event_start + event_duration) % 12
     event_end
-    return
 
 
 @app.cell(hide_code=True)
@@ -208,7 +212,6 @@ def _():
     mo.md(r"""
     Подія завершиться о 2-й годині дня.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -219,19 +222,16 @@ def _():
     **Булевий вираз** — це вираз, значення якого істинне або хибне.
     Наприклад, оператор рівності `==` порівнює два значення й повертає `True`, якщо вони однакові, або `False`, якщо різні:
     """)
-    return
 
 
 @app.cell
 def _():
     5 == 5  # noqa: B015
-    return
 
 
 @app.cell
 def _():
     5 == 7  # noqa: B015
-    return
 
 
 @app.cell(hide_code=True)
@@ -239,7 +239,6 @@ def _():
     mo.md(r"""
     Поширена помилка — використати один знак рівності (`=`) замість двох (`==`). Пам'ятайте: `=` присвоює значення змінній, а `==` порівнює два значення.
     """)
-    return
 
 
 @app.cell
@@ -252,7 +251,6 @@ def _():
 @app.cell
 def _(x, y):
     x == y  # noqa: B015
-    return
 
 
 @app.cell(hide_code=True)
@@ -260,19 +258,16 @@ def _():
     mo.md(r"""
     `True` і `False` — спеціальні значення типу `bool`; це не рядки:
     """)
-    return
 
 
 @app.cell
 def _():
     type(True)  # noqa: UP003
-    return
 
 
 @app.cell
 def _():
     type(False)  # noqa: UP003
-    return
 
 
 @app.cell(hide_code=True)
@@ -280,37 +275,31 @@ def _():
     mo.md(r"""
     Оператор `==` — один із **операторів порівняння**. Інші оператори порівняння:
     """)
-    return
 
 
 @app.cell
 def _(x, y):
     x != y  # noqa: B015
-    return
 
 
 @app.cell
 def _(x, y):
     x > y  # noqa: B015
-    return
 
 
 @app.cell
 def _(x, y):
     x < y  # noqa: B015
-    return
 
 
 @app.cell
 def _(x, y):
     x >= y  # noqa: B015
-    return
 
 
 @app.cell
 def _(x, y):
     x <= y  # noqa: B015
-    return
 
 
 @app.cell(hide_code=True)
@@ -322,13 +311,11 @@ def _():
     Найпоширеніші — `and`, `or` і `not`; їхні значення подібні до відповідних англійських слів.
     Наприклад, вираз нижче істинний, лише якщо `x` більше за нуль **і** менше за десять.
     """)
-    return
 
 
 @app.cell
 def _(x):
     x > 0 and x < 10
-    return
 
 
 @app.cell(hide_code=True)
@@ -336,13 +323,11 @@ def _():
     mo.md(r"""
     Наступний вираз істинний, якщо виконується хоча б одна умова: число ділиться на 2 **або** на 3.
     """)
-    return
 
 
 @app.cell
 def _(x):
     x % 2 == 0 or x % 3 == 0
-    return
 
 
 @app.cell(hide_code=True)
@@ -350,13 +335,11 @@ def _():
     mo.md(r"""
     Оператор `not` заперечує булевий вираз. Отже, наступний вираз істинний, якщо `x > y` — хибний.
     """)
-    return
 
 
 @app.cell
 def _(x, y):
     not x > y
-    return
 
 
 @app.cell(hide_code=True)
@@ -364,13 +347,11 @@ def _():
     mo.md(r"""
     Формально операндами логічних операторів мають бути булеві вирази, але Python не надто суворий: будь-яке ненульове число сприймається як `True`.
     """)
-    return
 
 
 @app.cell
 def _():
     42 and True
-    return
 
 
 @app.cell(hide_code=True)
@@ -378,7 +359,6 @@ def _():
     mo.md(r"""
     Така гнучкість буває корисною, але має тонкощі, які можуть збивати з пантелику. Можливо, її краще уникати.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -390,14 +370,12 @@ def _():
     **Умовні інструкції** дають таку можливість.
     Найпростіша з них — `if`:
     """)
-    return
 
 
 @app.cell
 def _(x):
     if x > 0:
         print("x додатне")
-    return
 
 
 @app.cell(hide_code=True)
@@ -413,14 +391,12 @@ def _():
     Інколи потрібен блок-заповнювач для коду, який ще не написано.
     Для цього є інструкція `pass`, яка нічого не робить.
     """)
-    return
 
 
 @app.cell
 def _(x):
     if x < 0:
         pass  # TODO: потрібно опрацювати від'ємні значення
-    return
 
 
 @app.cell(hide_code=True)
@@ -428,7 +404,6 @@ def _():
     mo.md(r"""
     Коментар `TODO` — звичне нагадування про роботу, яку ще треба виконати.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -439,7 +414,6 @@ def _():
     Інструкція `if` може мати другу частину — частину `else`.
     Її синтаксис такий:
     """)
-    return
 
 
 @app.cell
@@ -448,7 +422,6 @@ def _(x):
         print("x парне")
     else:
         print("x непарне")
-    return
 
 
 @app.cell(hide_code=True)
@@ -461,7 +434,6 @@ def _():
     Умова завжди істинна або хибна, тому виконається рівно один із варіантів.
     Ці варіанти називаються **гілками**.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -472,7 +444,6 @@ def _():
     Іноді можливих варіантів більше ніж два, отже потрібно більше ніж дві гілки.
     Один зі способів записати таке обчислення — **ланцюжок умов** із частиною `elif`.
     """)
-    return
 
 
 @app.cell
@@ -483,7 +454,6 @@ def _(x, y):
         print("x більше за y")
     else:
         print("x і y рівні")
-    return
 
 
 @app.cell(hide_code=True)
@@ -498,7 +468,6 @@ def _():
     Коли одна з умов істинна, виконується відповідна гілка, а інструкція `if` завершується.
     Навіть якщо істинні кілька умов, виконається лише перша відповідна гілка.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -509,7 +478,6 @@ def _():
     Одну умовну інструкцію можна розмістити всередині іншої.
     Приклад із попереднього розділу можна було записати так:
     """)
-    return
 
 
 @app.cell
@@ -521,7 +489,6 @@ def _(x, y):
             print("x менше за y")
         else:
             print("x більше за y")
-    return
 
 
 @app.cell(hide_code=True)
@@ -536,7 +503,6 @@ def _():
     Логічні оператори часто допомагають спростити такі умови.
     Ось приклад вкладених умов:
     """)
-    return
 
 
 @app.cell
@@ -544,7 +510,6 @@ def _(x):
     if 0 < x:
         if x < 10:
             print("x — додатне однозначне число")
-    return
 
 
 @app.cell(hide_code=True)
@@ -552,14 +517,12 @@ def _():
     mo.md(r"""
     `print` виконається, лише якщо обидві умови виконано. Того самого результату можна досягти оператором `and`.
     """)
-    return
 
 
 @app.cell
 def _(x):
     if 0 < x and x < 10:
         print("x — додатне однозначне число")
-    return
 
 
 @app.cell(hide_code=True)
@@ -567,14 +530,12 @@ def _():
     mo.md(r"""
     Для такої умови Python має ще коротший запис:
     """)
-    return
 
 
 @app.cell
 def _(x):
     if 0 < x < 10:
         print("x — додатне однозначне число")
-    return
 
 
 @app.cell(hide_code=True)
@@ -586,7 +547,6 @@ def _():
     Навіщо це потрібно, може бути не одразу зрозуміло, але це одна з найпотужніших можливостей програмування.
     Розгляньмо приклад.
     """)
-    return
 
 
 @app.function
@@ -604,13 +564,11 @@ def _():
     mo.md(r"""
     Якщо `n` дорівнює нулю або менше, `countdown` виводить «Старт!». Інакше вона виводить `n`, а потім викликає себе з аргументом `n - 1`.
     """)
-    return
 
 
 @app.cell
 def _():
     countdown(3)
-    return
 
 
 @app.cell(hide_code=True)
@@ -625,7 +583,6 @@ def _():
     Функція, яка викликає саму себе, називається **рекурсивною**.
     Ще один приклад — функція, яка виводить рядок `n` разів.
     """)
-    return
 
 
 @app.function
@@ -641,13 +598,11 @@ def _():
     mo.md(r"""
     Якщо `count` додатне, `print_n_times` виводить `text` і викликає себе зі зменшеним на одиницю значенням `count`. Якщо `count` дорівнює нулю або менше, умова хибна й функція нічого не робить. Ось приклад:
     """)
-    return
 
 
 @app.cell
 def _():
     print_n_times("Спам ", 4)
-    return
 
 
 @app.cell(hide_code=True)
@@ -655,7 +610,6 @@ def _():
     mo.md(r"""
     Для таких простих прикладів цикл `for`, імовірно, був би простішим. Але далі трапляться задачі, які важко розв'язати циклом `for` і легко — рекурсією, тому корисно познайомитися з нею вже зараз.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -684,7 +638,6 @@ def _():
     | `print_n_times` | `Hello` | 1 |
     | `print_n_times` | `Hello` | 0 |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -696,7 +649,6 @@ def _():
     Це називають **нескінченною рекурсією**, і зазвичай це небажано.
     Ось найпростіша така функція:
     """)
-    return
 
 
 @app.function
@@ -710,7 +662,6 @@ def _():
     mo.md(r"""
     Кожен виклик `recurse_forever` викликає її знову й створює ще один кадр. Python обмежує кількість кадрів у стеку; перевищення межі спричиняє помилку часу виконання.
     """)
-    return
 
 
 @app.cell
@@ -721,7 +672,6 @@ def _():
     except RecursionError as error:
         recursion_error = f"{type(error).__name__}: межу рекурсії перевищено"
     mo.md(recursion_error)
-    return
 
 
 @app.cell(hide_code=True)
@@ -729,7 +679,6 @@ def _():
     mo.md(r"""
     Якщо нескінченна рекурсія виникла випадково, перевірте, чи має функція базовий випадок, який не викликає її знову. Якщо такий випадок є, переконайтеся, що виконання гарантовано до нього дійде.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -743,7 +692,6 @@ def _():
 
     У Marimo замість блокувального `input()` використаємо текстове поле.
     """)
-    return
 
 
 @app.cell
@@ -758,7 +706,6 @@ def _(typed_text):
     mo.md(f"""
     Ви ввели: `{typed_text.value}`. Функція `input` повертає текст у вигляді рядка.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -766,7 +713,6 @@ def _():
     mo.md(r"""
     Перш ніж отримувати введення, можна показати підказку з проханням увести певне значення. У функції `input` це робиться аргументом prompt. У Marimo текст підказки задають міткою поля:
     """)
-    return
 
 
 @app.cell
@@ -779,7 +725,6 @@ def _():
 @app.cell
 def _(name_input):
     name_input.value
-    return
 
 
 @app.cell(hide_code=True)
@@ -787,7 +732,6 @@ def _():
     mo.md(r"""
     Послідовність `\n` у prompt означає **новий рядок**, який переносить введення на наступний рядок. Якщо очікується ціле число, результат `input` можна перетворити на `int`.
     """)
-    return
 
 
 @app.cell
@@ -800,7 +744,6 @@ def _():
 @app.cell
 def _(speed_input):
     speed_input.value
-    return
 
 
 @app.cell(hide_code=True)
@@ -808,7 +751,6 @@ def _():
     mo.md(r"""
     Якщо користувач введе не ціле число, перетворення спричинить помилку часу виконання. Перевірмо це без переривання зошита:
     """)
-    return
 
 
 @app.cell
@@ -819,7 +761,6 @@ def _(speed_input):
     except ValueError as error:
         conversion_error = f"**ValueError:** `{error}`"
     mo.md(conversion_error or f"Ціле число: `{int(speed_input.value)}`")
-    return
 
 
 @app.cell(hide_code=True)
@@ -827,7 +768,6 @@ def _():
     mo.md(r"""
     Пізніше ми розглянемо, як обробляти такі помилки.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -844,7 +784,6 @@ def _():
     Синтаксичні помилки зазвичай легко знайти, але є підступні випадки.
     Помилки з пробілами й табуляціями складно помітити, бо ці символи невидимі й ми звикли їх ігнорувати.
     """)
-    return
 
 
 @app.cell
@@ -855,7 +794,6 @@ def _():
     except IndentationError as error:
         indentation_error = f"**IndentationError:** рядок {error.lineno}: `{error.msg}`"
     mo.md(indentation_error)
-    return
 
 
 @app.cell(hide_code=True)
@@ -863,7 +801,6 @@ def _():
     mo.md(r"""
     У цьому прикладі перед другим рядком є зайвий пробіл. Повідомлення вказує на `y`, але це може вводити в оману: воно показує, де проблему виявили, а не обов'язково де її створили.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -871,7 +808,6 @@ def _():
     mo.md(r"""
     Те саме буває з помилками часу виконання. Наприклад, спробуймо перевести відношення у децибели:
     """)
-    return
 
 
 @app.cell
@@ -885,7 +821,6 @@ def _():
     except ValueError as error:
         ratio_error = f"**ValueError:** `{error}` (ratio дорівнює нулю)"
     mo.md(ratio_error)
-    return
 
 
 @app.cell(hide_code=True)
@@ -895,7 +830,6 @@ def _():
 
     Уважно читайте повідомлення про помилки, але не вважайте все в них безпомилковим.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -934,7 +868,6 @@ def _():
 
     **новий рядок:** символ, який створює розрив рядка між частинами тексту.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -955,7 +888,6 @@ def _():
     Віртуальний помічник може перетворити один запис на інший.
     Наприклад, попросіть: «Перепиши цю інструкцію як ланцюжок умов».
     """)
-    return
 
 
 @app.cell
@@ -974,7 +906,6 @@ def _(exercise_x, exercise_y):
             print("x менше за y")
         else:
             print("x більше за y")
-    return
 
 
 @app.cell(hide_code=True)
@@ -982,7 +913,6 @@ def _():
     mo.md(r"""
     Запитайте віртуального помічника: «Перепиши цю інструкцію з однією умовою».
     """)
-    return
 
 
 @app.cell
@@ -990,7 +920,6 @@ def _(exercise_x):
     if 0 < exercise_x:
         if exercise_x < 10:
             print("x — додатне однозначне число")
-    return
 
 
 @app.cell(hide_code=True)
@@ -998,7 +927,6 @@ def _():
     mo.md(r"""
     Бачимо, чи справиться віртуальний помічник зі спрощенням цієї зайвої складності.
     """)
-    return
 
 
 @app.cell
@@ -1006,7 +934,6 @@ def _(exercise_x):
     if 0 < exercise_x:
         if exercise_x < 10:
             print("x — додатне однозначне число")
-    return
 
 
 @app.cell(hide_code=True)
@@ -1014,7 +941,6 @@ def _():
     mo.md(r"""
     Ось спроба рекурсивної функції, яка рахує назад через два.
     """)
-    return
 
 
 @app.function
@@ -1032,13 +958,11 @@ def _():
     mo.md(r"""
     Здається, вона працює:
     """)
-    return
 
 
 @app.cell
 def _():
     countdown_by_two(6)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1046,14 +970,12 @@ def _():
     mo.md(r"""
     Але в ній є помилка. Запитайте віртуального помічника, що не так і як це виправити. Вставте його розв'язок сюди й перевірте.
     """)
-    return
 
 
 @app.cell
 def _():
     solution_countdown = None
     solution_countdown
-    return
 
 
 @app.cell(hide_code=True)
@@ -1063,14 +985,12 @@ def _():
 
     Модуль `time` містить однойменну функцію `time`, яка повертає кількість секунд від початку Unix-епохи — 1 січня 1970 року, 00:00:00 UTC (координований всесвітній час).
     """)
-    return
 
 
 @app.cell
 def _():
     current_timestamp = time.time()
     current_timestamp
-    return
 
 
 @app.cell(hide_code=True)
@@ -1078,7 +998,6 @@ def _():
     mo.md(r"""
     За допомогою цілочисельного ділення й оператора остачі обчисліть кількість днів від 1 січня 1970 року та поточний час у годинах, хвилинах і секундах.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1086,7 +1005,6 @@ def _():
     mo.md(r"""
     Докладніше про модуль `time` — у [документації Python](https://docs.python.org/3/library/time.html).
     """)
-    return
 
 
 @app.cell
@@ -1096,7 +1014,6 @@ def _():
     minutes_today = None
     seconds_today = None
     days_since_epoch, hours_today, minutes_today, seconds_today
-    return
 
 
 @app.cell(hide_code=True)
@@ -1115,7 +1032,6 @@ def _():
     Напишіть функцію `is_triangle`, яка приймає три цілі числа й виводить `Так` або `Ні` залежно від того, чи можна скласти трикутник із паличок такої довжини.
     Підказка: використайте ланцюжок умов.
     """)
-    return
 
 
 @app.function
@@ -1129,31 +1045,26 @@ def _():
     mo.md(r"""
     Перевірте функцію на цих прикладах:
     """)
-    return
 
 
 @app.cell
 def _():
     is_triangle(4, 5, 6)
-    return
 
 
 @app.cell
 def _():
     is_triangle(1, 2, 3)
-    return
 
 
 @app.cell
 def _():
     is_triangle(6, 2, 3)
-    return
 
 
 @app.cell
 def _():
     is_triangle(1, 1, 12)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1164,7 +1075,6 @@ def _():
     Який результат виведе ця програма?
     Намалюйте діаграму стека, яка показує стан програми в момент виведення результату.
     """)
-    return
 
 
 @app.function
@@ -1179,7 +1089,6 @@ def recurse_stack(n: int, total: int) -> None:
 @app.cell
 def _():
     recurse_stack(3, 0)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1193,7 +1102,6 @@ def _():
     Змінюйте `length`, `angle` і `factor`, щоб побачити їхній вплив.
     Якщо принцип роботи незрозумілий, попросіть віртуального помічника пояснити його.
     """)
-    return
 
 
 @app.function
@@ -1216,7 +1124,6 @@ def _():
     make_turtle()
     draw(80)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -1239,7 +1146,6 @@ def _():
     Якщо `x` менше за `5`, намалюйте просто відрізок довжини `x`.
     Напишіть функцію `koch`, яка приймає `x` і малює криву Коха заданої довжини.
     """)
-    return
 
 
 @app.function
@@ -1253,7 +1159,6 @@ def _():
     mo.md(r"""
     Результат має виглядати приблизно так:
     """)
-    return
 
 
 @app.cell
@@ -1261,7 +1166,6 @@ def _():
     make_turtle()
     koch(120)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -1269,7 +1173,6 @@ def _():
     mo.md(r"""
     Коли `koch` запрацює, скористайтеся циклом, щоб намалювати три криві Коха у формі сніжинки.
     """)
-    return
 
 
 @app.cell
@@ -1279,7 +1182,6 @@ def _():
         koch(120)
         right(120)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -1298,7 +1200,6 @@ def _():
     Отриманий код стане гарною відправною точкою, але, можливо, потребуватиме налагодження.
     Якщо перша спроба не працює, розкажіть помічнику, що сталося, і попросіть допомоги або налагодьте код самостійно.
     """)
-    return
 
 
 @app.function
@@ -1312,7 +1213,6 @@ def _():
     mo.md(r"""
     Ось як може виглядати результат, хоча ваш малюнок може відрізнятися:
     """)
-    return
 
 
 @app.cell
@@ -1320,7 +1220,6 @@ def _():
     make_turtle(height=200)
     draw_sierpinski(100, 3)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -1333,8 +1232,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap05.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_04.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_06.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

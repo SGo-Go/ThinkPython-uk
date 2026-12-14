@@ -1,10 +1,15 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 18, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -14,31 +19,16 @@ with app.setup(hide_code=True):
     from collections import Counter, defaultdict, namedtuple
 
     import marimo as mo
-
-    class PokerHand:
-        """Minimal hand type for collection and partition examples."""
-
-        def __init__(self, label: str = "") -> None:
-            """Initialize an empty hand."""
-            self.label = label
-            self.cards: list[tuple[int, int]] = []
-
-        def add_card(self, card: tuple[int, int]) -> None:
-            """Add a card represented by suit and rank."""
-            self.cards.append(card)
-
-        def partition(self) -> dict[int, PokerHand] | None:
-            """Group the hand into one hand per suit."""
-            return None
-
-    class TestAddition(unittest.TestCase):
-        """Example test case for unittest."""
-
-        def test_add(self) -> None:
-            """Check a basic addition result."""
-            self.assertEqual(2 + 2, 4)
-
     Point = namedtuple("Point", ["x", "y"])
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_17.py/wasm)
+    """)
 
 
 @app.cell(hide_code=True)
@@ -49,7 +39,24 @@ def _():
     Python має інструменти, які не обов'язкові для розв'язання задач, але можуть зробити код коротшим, зрозумілішим або ефективнішим.
     У цьому розділі розглянемо набори, лічильники, вирази та кілька компактних типів і засобів тестування.
     """)
-    return
+
+
+@app.class_definition
+class PokerHand:
+    """Minimal hand type for collection and partition examples."""
+
+    def __init__(self, label: str = "") -> None:
+        """Initialize an empty hand."""
+        self.label = label
+        self.cards: list[tuple[int, int]] = []
+
+    def add_card(self, card: tuple[int, int]) -> None:
+        """Add a card represented by suit and rank."""
+        self.cards.append(card)
+
+    def partition(self) -> dict[int, PokerHand] | None:
+        """Group the hand into one hand per suit."""
+        return None
 
 
 @app.cell(hide_code=True)
@@ -60,7 +67,6 @@ def _():
     Множина зберігає унікальні елементи без фіксованого порядку.
     Додайте елемент методом `add`; повторне додавання не створює копії.
     """)
-    return
 
 
 @app.cell
@@ -78,14 +84,12 @@ def _():
     mo.md(r"""
     Операції об'єднання й різниці працюють як відповідні операції над множинами:
     """)
-    return
 
 
 @app.cell
 def _(letters):
     other_letters = set("acd")
     letters | other_letters, letters - other_letters
-    return
 
 
 @app.cell(hide_code=True)
@@ -93,7 +97,6 @@ def _():
     mo.md(r"""
     Множина допомагає знаходити дублікати й перевіряти, чи використовує слово лише доступні літери.
     """)
-    return
 
 
 @app.function
@@ -109,7 +112,6 @@ def uses_only(word: str, available: str) -> bool:  # noqa: D103
 @app.cell
 def _():
     has_duplicates("abba"), uses_only("hello", "helo"), uses_only("hello", "hel")
-    return
 
 
 @app.cell(hide_code=True)
@@ -117,7 +119,6 @@ def _():
     mo.md(r"""
     Множини також дають змогу відняти словники ключів без окремого циклу:
     """)
-    return
 
 
 @app.cell
@@ -125,7 +126,6 @@ def _():
     word_counter = {"the": 12, "quiet": 3, "doctor": 2}
     valid_words = ["the", "doctor"]
     set(word_counter) - set(valid_words)
-    return
 
 
 @app.cell(hide_code=True)
@@ -133,14 +133,12 @@ def _():
     mo.md(r"""
     Оператор `<=` перевіряє, чи є одна множина підмножиною іншої.
     """)
-    return
 
 
 @app.cell
 def _():
     is_subset = set("ab") <= set("abc")
     is_subset
-    return
 
 
 @app.cell(hide_code=True)
@@ -151,7 +149,6 @@ def _():
     `Counter` схожий на множину, але зберігає кількість появ кожного елемента.
     Його зручно використовувати для підрахунку символів та перевірки анаграм.
     """)
-    return
 
 
 @app.cell
@@ -169,7 +166,6 @@ def are_anagrams(first: str, second: str) -> bool:  # noqa: D103
 @app.cell
 def _(letter_counter):
     are_anagrams("listen", "silent"), letter_counter + Counter("bans")
-    return
 
 
 @app.cell(hide_code=True)
@@ -180,7 +176,6 @@ def _():
     `defaultdict` створює значення для нового ключа за допомогою фабричної функції.
     Наприклад, `list` створить порожній список, до якого можна одразу додати елемент.
     """)
-    return
 
 
 @app.cell
@@ -188,7 +183,6 @@ def _():
     grouped_values: defaultdict[str, list[str]] = defaultdict(list)
     grouped_values["new key"].append("new value")
     grouped_values["new key"], grouped_values["missing key"]
-    return
 
 
 @app.cell
@@ -209,7 +203,6 @@ def _():
     Умовний вираз вибирає одне з двох значень і записується всередині самого виразу.
     Він корисний для коротких розгалужень, але звичайний `if` краще читається для складної логіки.
     """)
-    return
 
 
 @app.cell
@@ -217,7 +210,6 @@ def _():
     logarithm_input = 5
     logarithm_result = math.log(logarithm_input) if logarithm_input > 0 else float("nan")
     logarithm_result
-    return
 
 
 @app.function
@@ -228,7 +220,6 @@ def factorial(number: int) -> int:  # noqa: D103
 @app.cell
 def _():
     factorial(6)
-    return
 
 
 @app.cell(hide_code=True)
@@ -236,7 +227,6 @@ def _():
     mo.md(r"""
     Типовий змінний аргумент слід задавати як `None`, а новий список створювати всередині функції.
     """)
-    return
 
 
 @app.cell
@@ -245,7 +235,6 @@ def _():
     second_pouch = []
     first_pouch.append("ключі")
     first_pouch, second_pouch
-    return
 
 
 @app.cell(hide_code=True)
@@ -256,7 +245,6 @@ def _():
     Спискове включення будує новий список за коротким шаблоном.
     Воно відповідає циклу, який додає обчислене значення для кожного елемента.
     """)
-    return
 
 
 @app.cell
@@ -264,14 +252,12 @@ def _():
     movie_title = "monty python and the holy grail"
     capitalized_title = " ".join(word.capitalize() for word in movie_title.split())
     capitalized_title
-    return
 
 
 @app.cell
 def _(words):
     palindromes = [word for word in words if word == word[::-1]]
     palindromes
-    return
 
 
 @app.cell(hide_code=True)
@@ -279,13 +265,11 @@ def _():
     mo.md(r"""
     Генераторний вираз схожий на спискове включення, але не створює весь список наперед.
     """)
-    return
 
 
 @app.cell
 def _():
     sum(1 / 2**number for number in range(10))
-    return
 
 
 @app.cell(hide_code=True)
@@ -297,13 +281,11 @@ def _():
     `all` повертає `True`, якщо істинні всі елементи.
     Генераторні вирази передають їм умову для послідовності.
     """)
-    return
 
 
 @app.cell
 def _():
     any(letter == "t" for letter in "monty"), all(letter in "banana" for letter in "ban")
-    return
 
 
 @app.function
@@ -320,7 +302,6 @@ def uses_all(word: str, required: str) -> bool:  # noqa: D103
 @app.cell
 def _():
     uses_none("banana", "xyz"), uses_none("apple", "efg"), uses_all("banana", "ban")
-    return
 
 
 @app.cell(hide_code=True)
@@ -331,7 +312,6 @@ def _():
     `namedtuple` створює легкий клас із фіксованими полями.
     Іменовані кортежі доступні за атрибутами та індексами, але залишаються незмінними.
     """)
-    return
 
 
 @app.cell
@@ -346,14 +326,12 @@ def _():
     mo.md(r"""
     Як і звичайний кортеж, іменований кортеж можна розпакувати:
     """)
-    return
 
 
 @app.cell
 def _(point):
     coordinate_x, coordinate_y = point
     coordinate_x, coordinate_y
-    return
 
 
 @app.cell(hide_code=True)
@@ -364,7 +342,6 @@ def _():
     Параметр `**kwargs` збирає іменовані аргументи у словник.
     Оператор `**` виконує зворотну дію й передає пари словника як аргументи.
     """)
-    return
 
 
 @app.function
@@ -376,7 +353,6 @@ def describe_arguments(**kwargs: object) -> dict[str, object]:  # noqa: D103
 def _():
     point_arguments = {"x": 1, "y": 2}
     Point(**point_arguments), describe_arguments(color="green", visible=True)
-    return
 
 
 @app.cell(hide_code=True)
@@ -387,7 +363,15 @@ def _():
     Doctest перевіряє приклади, записані в документації функції.
     `unittest` збирає перевірки в окремі методи тестового класу.
     """)
-    return
+
+
+@app.class_definition
+class TestAddition(unittest.TestCase):
+    """Example test case for unittest."""
+
+    def test_add(self) -> None:
+        """Check a basic addition result."""
+        self.assertEqual(2 + 2, 4)
 
 
 @app.function
@@ -407,7 +391,6 @@ def _():
     unittest_suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestAddition)
     unittest_result = unittest.TextTestRunner(stream=None, verbosity=0).run(unittest_suite)
     doctest_result, unittest_result.wasSuccessful(), unittest_result.testsRun
-    return
 
 
 @app.cell(hide_code=True)
@@ -415,7 +398,6 @@ def _():
     mo.md(r"""
     Поганий тест корисний для демонстрації діагностики, але його не запускаємо разом з успішним прикладом, щоб перевірки ноутбука залишалися зеленими.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -428,7 +410,6 @@ def _():
     Запитайте про оператори множин і `Counter`, різницю між списковими та генераторними виразами, застосування іменованих кортежів і тестове виявлення `unittest`.
     Перевіряйте запропонований код на невеликих прикладах.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -439,7 +420,6 @@ def _():
     Реалізуйте `uses_none`, яка повертає `True`, якщо слово не містить жодної забороненої літери.
     Перевірте великі й малі літери та порожній рядок.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -450,7 +430,6 @@ def _():
     Реалізуйте `can_spell(letters, word)`, яка перевіряє, чи можна скласти слово з наданих літер.
     Кожну літеру можна використати не більше разу, ніж вона трапляється у наборі.
     """)
-    return
 
 
 @app.function
@@ -462,7 +441,6 @@ def can_spell(letters: str, word: str) -> bool | None:
 @app.cell
 def _():
     [can_spell("table", word) for word in ["belt", "late", "beet"]]
-    return
 
 
 @app.cell(hide_code=True)
@@ -473,7 +451,6 @@ def _():
     Реалізуйте `PokerHand.partition`, яка повертає руку для кожної масті.
     Це допоможе перевірити флеші та стріт-флеші.
     """)
-    return
 
 
 @app.cell
@@ -482,7 +459,6 @@ def _():
     for _card in [(0, 3), (0, 10), (1, 12), (2, 13)]:
         sample_poker_hand.add_card(_card)
     sample_poker_hand.partition()
-    return
 
 
 @app.cell(hide_code=True)
@@ -494,7 +470,6 @@ def _():
     Також реалізуйте `binomial_coeff(n, k)` для біноміального коефіцієнта.
     Перевірте результати для невеликих аргументів.
     """)
-    return
 
 
 @app.function
@@ -512,7 +487,6 @@ def binomial_coeff(number: int, successes: int) -> int | None:
 @app.cell
 def _():
     fibonacci(10), binomial_coeff(10, 4)
-    return
 
 
 @app.cell(hide_code=True)
@@ -522,7 +496,6 @@ def _():
 
     Реалізуйте `__str__` у класі колоди так, щоб кожна карта з'являлася на окремому рядку.
     """)
-    return
 
 
 @app.cell
@@ -536,7 +509,6 @@ def _():
 
     deck_exercise_stub = Deck
     deck_exercise_stub
-    return
 
 
 @app.cell(hide_code=True)
@@ -549,8 +521,15 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap18.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_17.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

@@ -1,11 +1,16 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 # ruff: noqa: RUF002
 """Ukrainian translation of Think Python, Chapter 14, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -13,11 +18,16 @@ with app.setup(hide_code=True):
 
     import marimo as mo
 
-    class Time:
-        """Represents a time of day."""
 
-    class Date:
-        """Represents a calendar date."""
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_13.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_15.py/wasm)
+    """)
 
 
 @app.cell(hide_code=True)
@@ -28,7 +38,6 @@ def _():
     Власний тип дає змогу об'єднати дані, які описують одне поняття.
     У цьому розділі створимо клас `Time`, розглянемо змінювані об'єкти та напишемо функції для роботи з часом.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -39,18 +48,11 @@ def _():
     **Клас** — це визначений програмістом тип.
     Об'єкт класу `Time` матиме атрибути години, хвилини й секунди.
     """)
-    return
 
 
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ```python
-    class Time:
-        \"\"\"Represents a time of day.\"\"\"
-    ```
-    """)
-    return
+@app.class_definition
+class Time:
+    """Represents a time of day."""
 
 
 @app.cell
@@ -65,7 +67,6 @@ def _():
     mo.md(r"""
     Атрибути — це значення, пов'язані з конкретним об'єктом. Їх читають і змінюють через крапку.
     """)
-    return
 
 
 @app.cell
@@ -74,7 +75,6 @@ def _(lunch_time):
     lunch_time.minute = 59
     lunch_time.second = 1
     lunch_time.hour, lunch_time.minute, lunch_time.second
-    return
 
 
 @app.cell(hide_code=True)
@@ -82,14 +82,12 @@ def _():
     mo.md(r"""
     Форматувач `:02d` показує ціле число щонайменше двома цифрами:
     """)
-    return
 
 
 @app.cell
 def _(lunch_time):
     formatted_lunch = f"{lunch_time.hour:02d}:{lunch_time.minute:02d}:{lunch_time.second:02d}"
     formatted_lunch
-    return
 
 
 @app.cell(hide_code=True)
@@ -97,7 +95,6 @@ def _():
     mo.md(r"""
     Функція може отримати об'єкт і прочитати його атрибути:
     """)
-    return
 
 
 @app.function
@@ -108,7 +105,6 @@ def format_time(time: Time) -> str:  # noqa: D103
 @app.cell
 def _(lunch_time):
     format_time(lunch_time)
-    return
 
 
 @app.cell(hide_code=True)
@@ -116,7 +112,6 @@ def _():
     mo.md(r"""
     Функція `make_time` створює об'єкт, заповнює його атрибути й повертає посилання на нього.
     """)
-    return
 
 
 @app.function
@@ -132,7 +127,6 @@ def make_time(hour: int, minute: int, second: int) -> Time:  # noqa: D103
 def _():
     constructed_time = make_time(11, 59, 1)
     format_time(constructed_time)
-    return
 
 
 @app.cell(hide_code=True)
@@ -143,7 +137,6 @@ def _():
     Об'єкти змінювані: якщо функція отримує об'єкт і змінює його атрибути, зміни видно через усі посилання на цей самий об'єкт.
     Спочатку додамо тривалість без обробки переходу через межу години.
     """)
-    return
 
 
 @app.function
@@ -159,7 +152,6 @@ def _():
     naive_start = make_time(9, 40, 0)
     add_duration_naively(naive_start, 1, 32, 0)
     format_time(naive_start)
-    return
 
 
 @app.cell(hide_code=True)
@@ -167,7 +159,6 @@ def _():
     mo.md(r"""
     Результат має хвилини понад `59`. Прототип корисний для перевірки ідеї, але потрібно нормалізувати час.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -178,7 +169,6 @@ def _():
     Модуль `copy` створює поверхневу копію об'єкта.
     Функція, яка працює з копією, може повернути новий результат і не змінити аргумент.
     """)
-    return
 
 
 @app.cell
@@ -194,14 +184,12 @@ def _():
     mo.md(r"""
     Стандартне порівняння об'єктів без власного `__eq__` перевіряє їхню ідентичність, а не рівність атрибутів.
     """)
-    return
 
 
 @app.cell
 def _(copied_time, original_time):
     are_times_equal = original_time == copied_time
     are_times_equal
-    return
 
 
 @app.cell(hide_code=True)
@@ -212,7 +200,6 @@ def _():
     Чиста функція не змінює свої аргументи й не має побічних ефектів.
     Щоб додавати час без зміни початкового об'єкта, працюватимемо з його значенням у секундах.
     """)
-    return
 
 
 @app.function
@@ -257,7 +244,6 @@ def _():
     mo.md(r"""
     Час нормалізовано до доби: зайві секунди переходять у хвилини, хвилини — у години, а після `23:59:59` відлік починається знову.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -268,13 +254,11 @@ def _():
     Підхід «прототип і виправлення» починається з простої версії, яку поступово уточнюють.
     Перетворення часу на ціле число переводить задачу з арифметики за основою `60` до звичайного додавання.
     """)
-    return
 
 
 @app.cell
 def _(movie_end):
     time_to_seconds(movie_end)
-    return
 
 
 @app.cell(hide_code=True)
@@ -282,14 +266,12 @@ def _():
     mo.md(r"""
     Функція зворотного перетворення використовує `divmod`, щоб отримати години, хвилини й секунди:
     """)
-    return
 
 
 @app.cell
 def _():
     converted_time = seconds_to_time(3661)
     converted_time.hour, converted_time.minute, converted_time.second
-    return
 
 
 @app.cell(hide_code=True)
@@ -300,7 +282,6 @@ def _():
     Інший підхід — спершу побачити математичну структуру задачі.
     Години, хвилини й секунди утворюють число в системі числення з основою `60`, тож перенесення можна доручити цілочисельному діленню.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -310,13 +291,11 @@ def _():
 
     Функції `type`, `isinstance`, `hasattr` і `vars` допомагають досліджувати тип об'єкта, його атрибути та значення.
     """)
-    return
 
 
 @app.cell
 def _(movie_start):
     type(movie_start).__name__, isinstance(movie_start, Time), hasattr(movie_start, "hour"), vars(movie_start)
-    return
 
 
 @app.cell(hide_code=True)
@@ -336,7 +315,6 @@ def _():
 
     **розробка від задуму:** планування рішення до написання основного коду.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -349,7 +327,6 @@ def _():
     Обговоріть різницю між класом і типом, об'єктом і екземпляром, змінною й атрибутом.
     Також порівняйте чисті функції з функціями, що змінюють аргументи, та запитайте про форматувачі f-рядків.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -360,7 +337,6 @@ def _():
     Реалізуйте `subtract_time`, яка повертає різницю між двома об'єктами `Time` у секундах.
     Вважайте, що обидва моменти належать до тієї самої доби.
     """)
-    return
 
 
 @app.function
@@ -372,7 +348,6 @@ def subtract_time(first: Time, second: Time) -> int | None:
 @app.cell
 def _():
     subtract_time(make_time(3, 2, 1), make_time(3, 2, 0))
-    return
 
 
 @app.cell(hide_code=True)
@@ -383,7 +358,6 @@ def _():
     Реалізуйте `is_time_after`, яка повертає `True`, якщо перший час пізніший за другий у межах доби.
     Якщо моменти однакові, результат має бути `False`.
     """)
-    return
 
 
 @app.function
@@ -395,7 +369,6 @@ def is_time_after(first: Time, second: Time) -> bool | None:
 @app.cell
 def _():
     is_time_after(make_time(11, 12, 0), make_time(9, 40, 0))
-    return
 
 
 @app.cell(hide_code=True)
@@ -406,18 +379,11 @@ def _():
     Створіть клас `Date` з атрибутами року, місяця й дня.
     Реалізуйте `make_date`, `print_date` та `is_date_after`, не використовуючи ще не вивчені засоби класів.
     """)
-    return
 
 
-@app.cell(hide_code=True)
-def _():
-    mo.md(r"""
-    ```python
-    class Date:
-        \"\"\"Represents a calendar date.\"\"\"
-    ```
-    """)
-    return
+@app.class_definition
+class Date:
+    """Represents a calendar date."""
 
 
 @app.function
@@ -443,7 +409,6 @@ def _():
     first_birthday = make_date(1933, 6, 22)
     second_birthday = make_date(1933, 9, 17)
     first_birthday, second_birthday
-    return
 
 
 @app.cell(hide_code=True)
@@ -456,8 +421,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap14.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_13.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_15.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

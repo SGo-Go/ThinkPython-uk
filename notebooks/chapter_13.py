@@ -1,5 +1,11 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+#     "pyyaml==6.0.4",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 # ruff: noqa: RUF002
 """Ukrainian translation of Think Python, Chapter 13, adapted for Marimo."""
 
@@ -31,6 +37,17 @@ with app.setup(hide_code=True):
     (january_directory / "photo2.jpg").write_bytes(b"sample image data")
     (february_directory / "photo3.jpg").write_bytes(b"another image")
     (february_directory / "readme.txt").write_text("not an image\n", encoding="utf-8")
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_12.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_14.py/wasm)
+    """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -448,6 +465,15 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap13.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_12.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_14.py/wasm)
     """)
     return
 

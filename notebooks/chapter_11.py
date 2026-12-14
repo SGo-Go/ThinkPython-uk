@@ -1,11 +1,16 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 # ruff: noqa: RUF002
 """Ukrainian translation of Think Python, Chapter 11, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -31,12 +36,21 @@ with app.setup(hide_code=True):
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_10.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_12.py/wasm)
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
     # Кортежі
 
     У цьому розділі розглянемо ще один вбудований тип — кортеж — і побачимо, як списки, словники й кортежі працюють разом.
     Також вивчимо присвоювання кортежів і пакування та розпакування аргументів змінної довжини.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -48,14 +62,12 @@ def _():
     Важлива відмінність від списків: кортежі незмінні.
     Щоб створити кортеж, достатньо записати значення через кому.
     """)
-    return
 
 
 @app.cell
 def _():
     tuple_without_parentheses = "l", "u", "p", "i", "n"
     type(tuple_without_parentheses).__name__
-    return
 
 
 @app.cell(hide_code=True)
@@ -63,14 +75,12 @@ def _():
     mo.md(r"""
     Хоча це необов'язково, кортежі зазвичай беруть у круглі дужки:
     """)
-    return
 
 
 @app.cell
 def _():
     tuple_with_parentheses = ("l", "u", "p", "i", "n")
     type(tuple_with_parentheses).__name__
-    return
 
 
 @app.cell(hide_code=True)
@@ -78,14 +88,12 @@ def _():
     mo.md(r"""
     Щоб створити кортеж з одним елементом, наприкінці потрібно поставити кому:
     """)
-    return
 
 
 @app.cell
 def _():
     one_item_tuple = ("p",)
     one_item_tuple, type(one_item_tuple).__name__
-    return
 
 
 @app.cell(hide_code=True)
@@ -93,14 +101,12 @@ def _():
     mo.md(r"""
     Одне значення у дужках не є кортежем:
     """)
-    return
 
 
 @app.cell
 def _():
     parenthesized_string = "p"
     type(parenthesized_string).__name__
-    return
 
 
 @app.cell(hide_code=True)
@@ -108,14 +114,12 @@ def _():
     mo.md(r"""
     Інший спосіб створити кортеж — вбудована функція `tuple`. Без аргументів вона створює порожній кортеж.
     """)
-    return
 
 
 @app.cell
 def _():
     empty_tuple = tuple()  # noqa: C408
     empty_tuple
-    return
 
 
 @app.cell(hide_code=True)
@@ -123,7 +127,6 @@ def _():
     mo.md(r"""
     Якщо аргументом є послідовність — рядок, список або кортеж — результат міститиме її елементи:
     """)
-    return
 
 
 @app.cell
@@ -138,13 +141,11 @@ def _():
     mo.md(r"""
     `tuple` — назва вбудованої функції, тому не використовуйте її як ім'я змінної. Більшість операторів списків також працюють із кортежами: квадратні дужки вибирають елемент за індексом.
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
     lupin_tuple[0]
-    return
 
 
 @app.cell(hide_code=True)
@@ -152,13 +153,11 @@ def _():
     mo.md(r"""
     Оператор зрізу вибирає діапазон елементів:
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
     lupin_tuple[1:3]
-    return
 
 
 @app.cell(hide_code=True)
@@ -166,13 +165,11 @@ def _():
     mo.md(r"""
     Оператор `+` з'єднує кортежі:
     """)
-    return
 
 
 @app.cell
 def _():
     tuple("lup") + ("i", "n")  # noqa: RUF005
-    return
 
 
 @app.cell(hide_code=True)
@@ -180,13 +177,11 @@ def _():
     mo.md(r"""
     Оператор `*` повторює кортеж задану кількість разів:
     """)
-    return
 
 
 @app.cell
 def _():
     tuple("spam") * 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -194,13 +189,11 @@ def _():
     mo.md(r"""
     Функція `sorted` працює з кортежами, але повертає список:
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
     sorted(lupin_tuple)
-    return
 
 
 @app.cell(hide_code=True)
@@ -208,13 +201,11 @@ def _():
     mo.md(r"""
     Функція `reversed` теж працює з кортежами:
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
     reversed(lupin_tuple)
-    return
 
 
 @app.cell(hide_code=True)
@@ -222,13 +213,11 @@ def _():
     mo.md(r"""
     Результат `reversed` — спеціальний об'єкт; перетворімо його на кортеж:
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
     tuple(reversed(lupin_tuple))
-    return
 
 
 @app.cell(hide_code=True)
@@ -236,7 +225,6 @@ def _():
     mo.md(r"""
     На перший погляд кортежі можуть здатися такими самими, як списки.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -246,18 +234,11 @@ def _():
 
     Якщо спробувати змінити кортеж оператором квадратних дужок, виникне `TypeError`.
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
-    tuple_assignment_error = ""
-    try:
-        lupin_tuple[0] = "L"
-    except TypeError:
-        tuple_assignment_error = "TypeError: кортеж не підтримує зміну елементів"
-    mo.md(tuple_assignment_error)
-    return
+    lupin_tuple[0] = "L"
 
 
 @app.cell(hide_code=True)
@@ -265,18 +246,11 @@ def _():
     mo.md(r"""
     Кортежі не мають методів, які змінюють списки, наприклад `append` і `remove`.
     """)
-    return
 
 
 @app.cell
 def _(lupin_tuple):
-    tuple_method_error = ""
-    try:
-        lupin_tuple.remove("l")
-    except AttributeError:
-        tuple_method_error = "AttributeError: у кортежу немає методу remove"
-    mo.md(tuple_method_error)
-    return
+    lupin_tuple.remove("l")
 
 
 @app.cell(hide_code=True)
@@ -284,7 +258,6 @@ def _():
     mo.md(r"""
     **Атрибут** — змінна або метод, пов'язаний з об'єктом. Кортежі незмінні, тому гешуються й можуть бути ключами словника. У цьому словнику кортежі є ключами, пов'язаними з цілими числами.
     """)
-    return
 
 
 @app.cell
@@ -301,13 +274,11 @@ def _():
     mo.md(r"""
     Кортеж можна передати для пошуку ключа:
     """)
-    return
 
 
 @app.cell
 def _(tuple_key_dictionary):
     tuple_key_dictionary[1, 2]
-    return
 
 
 @app.cell(hide_code=True)
@@ -315,14 +286,12 @@ def _():
     mo.md(r"""
     Змінну, що посилається на кортеж, також можна використати як ключ:
     """)
-    return
 
 
 @app.cell
 def _(tuple_key_dictionary):
     lookup_tuple = (3, 4)
     tuple_key_dictionary[lookup_tuple]
-    return
 
 
 @app.cell(hide_code=True)
@@ -330,7 +299,6 @@ def _():
     mo.md(r"""
     Кортежі можуть бути й значеннями словника:
     """)
-    return
 
 
 @app.cell
@@ -338,7 +306,6 @@ def _():
     tuple_value = tuple("abc")
     dictionary_with_tuple_value = {"key": tuple_value}
     dictionary_with_tuple_value
-    return
 
 
 @app.cell(hide_code=True)
@@ -348,7 +315,6 @@ def _():
 
     Ліворуч від присвоювання можна записати кортеж змінних, а праворуч — кортеж значень.
     """)
-    return
 
 
 @app.cell
@@ -363,7 +329,6 @@ def _():
     mo.md(r"""
     Значення присвоюються змінним зліва направо. Загальніше, праворуч може бути будь-яка послідовність — рядок, список або кортеж. Наприклад, адресу електронної пошти можна розділити на ім'я користувача й домен:
     """)
-    return
 
 
 @app.cell
@@ -371,7 +336,6 @@ def _():
     email_address = "monty@python.org"
     username, domain = email_address.split("@")
     username, domain
-    return
 
 
 @app.cell(hide_code=True)
@@ -379,7 +343,6 @@ def _():
     mo.md(r"""
     Метод `split` повертає список із двох елементів, які присвоюються змінним. Кількість змінних і значень має збігатися, інакше виникне `ValueError`.
     """)
-    return
 
 
 @app.cell
@@ -390,7 +353,6 @@ def _():
     except ValueError:
         unpacking_error = "ValueError: кількість значень не відповідає кількості змінних"
     mo.md(unpacking_error)
-    return
 
 
 @app.cell(hide_code=True)
@@ -398,7 +360,6 @@ def _():
     mo.md(r"""
     Присвоювання кортежів зручно використовувати для обміну значеннями. За звичайного присвоювання знадобилася б тимчасова змінна:
     """)
-    return
 
 
 @app.cell
@@ -407,7 +368,6 @@ def _(pair_first, pair_second):
     swapped_first = pair_second
     swapped_second = temporary_value
     swapped_first, swapped_second
-    return
 
 
 @app.cell(hide_code=True)
@@ -415,7 +375,6 @@ def _():
     mo.md(r"""
     Те саме можна зробити без тимчасової змінної:
     """)
-    return
 
 
 @app.cell
@@ -423,7 +382,6 @@ def _(pair_first, pair_second):
     _swapped_first, _swapped_second = pair_second, pair_first
     swapped_values = (_swapped_first, _swapped_second)
     swapped_values
-    return
 
 
 @app.cell(hide_code=True)
@@ -431,7 +389,6 @@ def _():
     mo.md(r"""
     Це працює, бо всі вирази праворуч обчислюються до будь-якого присвоювання. Таке розпакування можна застосовувати й у циклі. Для перебору пар ключ–значення у словнику є метод `items`:
     """)
-    return
 
 
 @app.cell
@@ -448,14 +405,12 @@ def _():
     mo.md(r"""
     Кожен елемент `items` — це кортеж із ключем і відповідним значенням. Цикл можна записати коротше:
     """)
-    return
 
 
 @app.cell
 def _(number_dictionary):
     for _key, _value in number_dictionary.items():
         print(_key, "->", _value)
-    return
 
 
 @app.cell(hide_code=True)
@@ -463,7 +418,6 @@ def _():
     mo.md(r"""
     У кожній ітерації ключ і значення одразу присвоюються змінним `_key` та `_value`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -474,13 +428,11 @@ def _():
     Формально функція повертає одне значення, але якщо це кортеж, ефект такий самий, як повернення кількох значень.
     Наприклад, `divmod` одночасно обчислює частку й остачу від ділення.
     """)
-    return
 
 
 @app.cell
 def _():
     divmod(7, 3)
-    return
 
 
 @app.cell(hide_code=True)
@@ -488,14 +440,12 @@ def _():
     mo.md(r"""
     Присвоювання кортежу розподіляє обидва результати між змінними:
     """)
-    return
 
 
 @app.cell
 def _():
     quotient, remainder = divmod(7, 3)
     quotient, remainder
-    return
 
 
 @app.cell(hide_code=True)
@@ -503,7 +453,6 @@ def _():
     mo.md(r"""
     Функція може повертати кортеж. `min_max` знаходить найбільший і найменший елементи послідовності:
     """)
-    return
 
 
 @app.function
@@ -514,7 +463,6 @@ def min_max(values: list[int]) -> tuple[int, int]:  # noqa: D103
 @app.cell
 def _():
     min_max([2, 4, 1, 3])
-    return
 
 
 @app.cell(hide_code=True)
@@ -522,14 +470,12 @@ def _():
     mo.md(r"""
     Результати можна присвоїти змінним:
     """)
-    return
 
 
 @app.cell
 def _():
     low_value, high_value = min_max([2, 4, 1, 3])
     low_value, high_value
-    return
 
 
 @app.cell(hide_code=True)
@@ -541,7 +487,6 @@ def _():
     Параметр із символом `*` пакує аргументи у кортеж.
     Наприклад, функція нижче обчислює середнє арифметичне.
     """)
-    return
 
 
 @app.function
@@ -552,7 +497,6 @@ def mean(*args: float) -> float:  # noqa: D103
 @app.cell
 def _():
     mean(1, 2, 3)
-    return
 
 
 @app.cell(hide_code=True)
@@ -560,7 +504,6 @@ def _():
     mo.md(r"""
     `args` — традиційне ім'я такого параметра. Якщо послідовність значень потрібно передати функції як окремі аргументи, символ `*` розпаковує кортеж. `divmod` очікує рівно два аргументи, тож передавання кортежу як одного аргументу спричиняє помилку.
     """)
-    return
 
 
 @app.cell
@@ -580,13 +523,11 @@ def _():
     mo.md(r"""
     Після розпакування кортеж стає двома окремими аргументами:
     """)
-    return
 
 
 @app.cell
 def _(division_tuple):
     divmod(*division_tuple)
-    return
 
 
 @app.cell(hide_code=True)
@@ -594,7 +535,6 @@ def _():
     mo.md(r"""
     Пакування й розпакування допомагають змінювати поведінку готових функцій. Наприклад, функція нижче вилучає найбільше й найменше значення, а потім обчислює середнє решти.
     """)
-    return
 
 
 @app.function
@@ -610,7 +550,6 @@ def trimmed_mean(*args: float) -> float:  # noqa: D103
 @app.cell
 def _():
     mean(1, 2, 3, 10), trimmed_mean(1, 2, 3, 10)
-    return
 
 
 @app.cell(hide_code=True)
@@ -618,7 +557,6 @@ def _():
     mo.md(r"""
     Такий спосіб обчислення середнього використовують у видах спорту із суб'єктивним суддівством, наприклад у стрибках у воду й гімнастиці, щоб зменшити вплив оцінки, яка відрізняється від інших.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -629,7 +567,6 @@ def _():
     Кортежі зручно використовувати для паралельного перебору двох послідовностей.
     Припустімо, дві команди зіграли серію з семи ігор, а результати збережено в окремих списках.
     """)
-    return
 
 
 @app.cell
@@ -644,13 +581,11 @@ def _():
     mo.md(r"""
     Функція `zip` отримує кілька послідовностей і повертає об'єкт парних значень:
     """)
-    return
 
 
 @app.cell
 def _(team_one_scores, team_two_scores):
     zip(team_one_scores, team_two_scores, strict=True)
-    return
 
 
 @app.cell(hide_code=True)
@@ -658,7 +593,6 @@ def _():
     mo.md(r"""
     Об'єкт `zip` можна використати в циклі для паралельного перебору:
     """)
-    return
 
 
 @app.cell
@@ -673,7 +607,6 @@ def _():
     mo.md(r"""
     Кожна пара — кортеж рахунків. Порахуємо перемоги першої команди:
     """)
-    return
 
 
 @app.cell
@@ -683,7 +616,6 @@ def _(team_one_scores, team_two_scores):
         if _team_one > _team_two:
             team_one_wins += 1
     team_one_wins
-    return
 
 
 @app.cell(hide_code=True)
@@ -691,13 +623,11 @@ def _():
     mo.md(r"""
     Перша команда виграла лише три гри й програла серію. Щоб отримати список пар, можна застосувати `list` до результату `zip`.
     """)
-    return
 
 
 @app.cell
 def _(paired_scores):
     paired_scores[-1]
-    return
 
 
 @app.cell(hide_code=True)
@@ -705,7 +635,6 @@ def _():
     mo.md(r"""
     Якщо є список ключів і список значень, функції `zip` і `dict` створять словник. Побудуймо відповідність між літерами та їхніми позиціями в абетці.
     """)
-    return
 
 
 @app.cell
@@ -720,7 +649,6 @@ def _():
 @app.cell
 def _(letter_positions):
     letter_positions["a"], letter_positions["z"]
-    return
 
 
 @app.cell(hide_code=True)
@@ -728,13 +656,11 @@ def _():
     mo.md(r"""
     Індекс `'a'` дорівнює `0`, а `'z'` — `25`. Для перебору елементів послідовності разом з індексами є функція `enumerate`.
     """)
-    return
 
 
 @app.cell
 def _():
     enumerate("abc")
-    return
 
 
 @app.cell(hide_code=True)
@@ -742,14 +668,12 @@ def _():
     mo.md(r"""
     Об'єкт `enumerate` перебирає пари з індексом, що починається з `0`, та елементом послідовності.
     """)
-    return
 
 
 @app.cell
 def _():
     enumerated_letters = list(enumerate("abc"))
     enumerated_letters
-    return
 
 
 @app.cell(hide_code=True)
@@ -760,14 +684,12 @@ def _():
     Оператори порівняння працюють із кортежами й іншими послідовностями.
     Для кортежів спершу порівнюються перші елементи; якщо вони однакові, порівняння переходить до наступних.
     """)
-    return
 
 
 @app.cell
 def _():
     comparison_result = (0, 1, 2) < (0, 3, 4)
     comparison_result
-    return
 
 
 @app.cell(hide_code=True)
@@ -775,14 +697,12 @@ def _():
     mo.md(r"""
     Пізніші елементи не розглядаються, якщо вже знайдено відмінність:
     """)
-    return
 
 
 @app.cell
 def _():
     later_comparison_result = (0, 1, 2_000_000) < (0, 3, 4)
     later_comparison_result
-    return
 
 
 @app.cell(hide_code=True)
@@ -790,7 +710,6 @@ def _():
     mo.md(r"""
     Це корисно для сортування списку кортежів. Щоб знайти найчастішу літеру, порахуймо появи кожної літери у слові.
     """)
-    return
 
 
 @app.function
@@ -809,7 +728,6 @@ def _():
     mo.md(r"""
     Порахуємо літери у рядку `'banana'`:
     """)
-    return
 
 
 @app.cell
@@ -824,7 +742,6 @@ def _():
     mo.md(r"""
     Отримаємо пари ключ–значення словника:
     """)
-    return
 
 
 @app.cell
@@ -839,13 +756,11 @@ def _():
     mo.md(r"""
     `dict_items` поводиться як послідовність кортежів, тому пари можна відсортувати за ключем:
     """)
-    return
 
 
 @app.cell
 def _(count_items):
     sorted(count_items)
-    return
 
 
 @app.cell(hide_code=True)
@@ -853,7 +768,6 @@ def _():
     mo.md(r"""
     За замовчуванням сортування використовує перший елемент кортежу, а другий — для розв'язання нічиїх. Щоб сортувати за кількістю, передамо функцію, яка повертає другий елемент.
     """)
-    return
 
 
 @app.function
@@ -873,13 +787,11 @@ def _():
     mo.md(r"""
     Аргумент `key` задає **ключ сортування**. Найчастіша літера опиниться в кінці списку:
     """)
-    return
 
 
 @app.cell
 def _(items_by_count):
     items_by_count[-1]
-    return
 
 
 @app.cell(hide_code=True)
@@ -887,13 +799,11 @@ def _():
     mo.md(r"""
     Якщо потрібен лише найбільший елемент, сортувати весь список необов'язково: `max` також отримує аргумент `key`.
     """)
-    return
 
 
 @app.cell
 def _(count_items):
     max(count_items, key=second_element)
-    return
 
 
 @app.cell(hide_code=True)
@@ -901,7 +811,6 @@ def _():
     mo.md(r"""
     Так само `min` знайде елемент із найменшою кількістю.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -912,7 +821,6 @@ def _():
     Якщо значення словника не унікальні, інвертований словник має пов'язувати кожне значення зі списком відповідних ключів.
     Порахуємо літери у слові `parrot`.
     """)
-    return
 
 
 @app.cell
@@ -927,7 +835,6 @@ def _():
     mo.md(r"""
     Для цього прикладу інверсія має бути `{1: ['p', 'a', 'o', 't'], 2: ['r']}`. Функція нижче створює новий словник, де значеннями є списки ключів початкового словника.
     """)
-    return
 
 
 @app.function
@@ -946,14 +853,12 @@ def _():
     mo.md(r"""
     Цикл проходить парами ключ–значення. Якщо значення ще не є ключем нового словника, створюється список з одним елементом; інакше ключ додається до наявного списку.
     """)
-    return
 
 
 @app.cell
 def _(parrot_letter_counts):
     inverted_parrot_counts = invert_dict(parrot_letter_counts)
     inverted_parrot_counts
-    return
 
 
 @app.cell(hide_code=True)
@@ -961,7 +866,6 @@ def _():
     mo.md(r"""
     Це перший приклад, де значеннями словника є списки.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -973,14 +877,12 @@ def _():
     Складені структури, наприклад список кортежів або словник із кортежами-ключами й списками-значеннями, корисні, але помилки можуть виникати через неправильний тип, розмір або будову даних.
     Щоб перевірити структуру, покажімо тип і форматоване представлення значень стандартними засобами Python.
     """)
-    return
 
 
 @app.cell
 def _():
     simple_data = [1, 2, 3]
     pformat(simple_data)
-    return
 
 
 @app.cell(hide_code=True)
@@ -988,14 +890,12 @@ def _():
     mo.md(r"""
     Приклад списку списків:
     """)
-    return
 
 
 @app.cell
 def _():
     nested_data = [[1, 2], [3, 4], [5, 6]]
     pformat(nested_data)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1003,7 +903,6 @@ def _():
     mo.md(r"""
     Якщо типи елементів різні, перевірмо і типи, і відформатовані значення:
     """)
-    return
 
 
 @app.cell
@@ -1014,7 +913,6 @@ def _():
         "element_types": [type(_item).__name__ for _item in mixed_data],
     }
     mixed_data_summary
-    return
 
 
 @app.cell(hide_code=True)
@@ -1022,7 +920,6 @@ def _():
     mo.md(r"""
     Список кортежів:
     """)
-    return
 
 
 @app.cell
@@ -1037,14 +934,12 @@ def _():
     mo.md(r"""
     Словник із трьома парами, де цілі числа відповідають рядкам:
     """)
-    return
 
 
 @app.cell
 def _(zipped_data):
     zipped_dictionary = dict(zipped_data)
     zipped_dictionary
-    return
 
 
 @app.cell(hide_code=True)
@@ -1052,7 +947,6 @@ def _():
     mo.md(r"""
     Для налагодження складених даних часто достатньо переглянути типи, розміри й форматований вміст.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1072,7 +966,6 @@ def _():
 
     **структура даних:** колекція значень, організована для ефективного виконання певних операцій.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1086,7 +979,6 @@ def _():
     Складну задачу корисно розбивати на частини й просити помічника написати та перевірити прості функції окремо.
     Підказки про структури даних та алгоритми можна використати як частину запиту.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1098,7 +990,6 @@ def _():
     Якщо кортеж містить змінне значення, наприклад список, він теж не гешується.
     У прикладі нижче кортеж містить два списки цілих чисел.
     """)
-    return
 
 
 @app.cell
@@ -1115,19 +1006,11 @@ def _():
     mo.md(r"""
     Додайте `6` у кінець другого списку в `tuple_with_lists`, а потім спробуйте створити словник, де цей кортеж є ключем. Переконайтеся, що виникає `TypeError`.
     """)
-    return
 
 
 @app.cell
 def _(tuple_with_lists):
-    tuple_with_lists[1].append(6)
-    unhashable_tuple_key_error = ""
-    try:
-        {tuple_with_lists: "цей кортеж містить два списки"}
-    except TypeError:
-        unhashable_tuple_key_error = "TypeError: кортеж містить негешовані списки"
-    tuple_with_lists, unhashable_tuple_key_error
-    return
+    {tuple_with_lists: "цей кортеж містить два списки"}
 
 
 @app.cell(hide_code=True)
@@ -1135,7 +1018,6 @@ def _():
     mo.md(r"""
     Запитайте віртуального помічника, чи всі кортежі Python завжди гешуються.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1146,13 +1028,11 @@ def _():
     Раніше ми створили відповідність між кожною літерою й її індексом в абетці.
     Наприклад, індекс `'a'` дорівнює `0`, а літері з індексом `1` відповідає `'b'`.
     """)
-    return
 
 
 @app.cell
 def _(alphabet, letter_positions):
     letter_positions["a"], alphabet[1]
-    return
 
 
 @app.cell(hide_code=True)
@@ -1160,7 +1040,6 @@ def _():
     mo.md(r"""
     Шифр Цезаря зсуває кожну літеру на сталу кількість позицій в абетці та переходить на початок після `'z'`. Напишіть `shift_word(word, n)`, яка повертає зашифрований рядок. Використайте остачу від ділення, цикл, список літер і `join`. Перевірте, що `cheer` зі зсувом `7` дає `jolly`, а `melon` зі зсувом `16` — `cubed`.
     """)
-    return
 
 
 @app.function
@@ -1172,7 +1051,6 @@ def shift_word(word: str, amount: int) -> str | None:
 @app.cell
 def _():
     shift_word("cheer", 7), shift_word("melon", 16)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1180,7 +1058,6 @@ def _():
     mo.md(r"""
     Doctest можна використати для перевірки функції:
     """)
-    return
 
 
 @app.function
@@ -1191,7 +1068,6 @@ def run_doctests(func: Callable[..., object]) -> None:  # noqa: D103
 @app.cell
 def _():
     run_doctests(shift_word)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1202,7 +1078,6 @@ def _():
     Напишіть `most_frequent_letters(text)`, яка виводить літери у порядку спадання частоти.
     Для сортування можна використати `reversed` разом із `sorted` або параметр `reverse=True`.
     """)
-    return
 
 
 @app.function
@@ -1214,7 +1089,6 @@ def most_frequent_letters(text: str) -> None:
 @app.cell
 def _():
     most_frequent_letters("brontosaurus")
-    return
 
 
 @app.cell(hide_code=True)
@@ -1222,14 +1096,12 @@ def _():
     mo.md(r"""
     За бажанням порівняйте частоти літер із текстом *Dracula*. Текст завантажується з Project Gutenberg; якщо мережа недоступна, використайте невеликий локальний приклад.
     """)
-    return
 
 
 @app.cell
 def _():
     dracula_text = "*** START OF THE PROJECT GUTENBERG EBOOK ***\nCount Dracula spoke softly.\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n"
     dracula_text
-    return
 
 
 @app.cell(hide_code=True)
@@ -1241,14 +1113,12 @@ def _():
     Для кожного слова відсортуйте літери й з'єднайте їх назад у рядок.
     Побудуйте словник від відсортованих рядків до списків відповідних слів.
     """)
-    return
 
 
 @app.cell
 def _():
     anagram_groups = None
     anagram_groups
-    return
 
 
 @app.cell(hide_code=True)
@@ -1256,7 +1126,6 @@ def _():
     mo.md(r"""
     Коли словник груп анаграм буде побудовано, відсортуйте пари за довжиною списку, щоб знайти найбільші групи.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1267,7 +1136,6 @@ def _():
     Напишіть `word_distance(word1, word2)`, яка рахує кількість позицій, у яких два слова однакової довжини відрізняються.
     Підказка: перебирайте відповідні літери за допомогою `zip`.
     """)
-    return
 
 
 @app.function
@@ -1279,7 +1147,6 @@ def word_distance(word1: str, word2: str) -> int | None:
 @app.cell
 def _():
     run_doctests(word_distance)
-    return
 
 
 @app.cell(hide_code=True)
@@ -1291,14 +1158,12 @@ def _():
     Знайдіть усі пари слів, одне з яких можна перетворити на інше обміном двох літер, наприклад `converse` і `conserve`.
     Слова такої пари мають бути анаграмами.
     """)
-    return
 
 
 @app.cell
 def _():
     metathesis_pairs = None
     metathesis_pairs
-    return
 
 
 @app.cell(hide_code=True)
@@ -1314,14 +1179,12 @@ def _():
     Рекурсивно слово є скорочуваним, якщо скорочуваним є хоча б один його нащадок.
     Додайте до словника односимвольні слова `a`, `i` та порожній рядок, а для швидкодії зберігайте вже перевірені результати.
     """)
-    return
 
 
 @app.cell
 def _():
     reducible_words = None
     reducible_words
-    return
 
 
 @app.cell(hide_code=True)
@@ -1334,8 +1197,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap11.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_10.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_12.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

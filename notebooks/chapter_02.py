@@ -1,10 +1,15 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 2, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -12,6 +17,16 @@ with app.setup(hide_code=True):
     from keyword import kwlist
 
     import marimo as mo
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_01.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_03.py/wasm)
+    """)
 
 
 @app.cell(hide_code=True)
@@ -26,7 +41,6 @@ def _():
     У цьому розділі ви дізнаєтеся про змінні й інструкції, інструкцію `import` та функцію `print`.
     Також познайомитеся з термінами «аргумент» і «модуль».
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -37,7 +51,6 @@ def _():
     **Змінна** — це назва, яка посилається на значення.
     Щоб створити змінну, можна записати **інструкцію присвоювання**:
     """)
-    return
 
 
 @app.cell
@@ -53,7 +66,6 @@ def _():
     У цьому прикладі вираз — ціле число.
     У наступному прикладі виразом буде число з рухомою комою.
     """)
-    return
 
 
 @app.cell
@@ -67,7 +79,6 @@ def _():
     mo.md(r"""
     А в наступному прикладі виразом буде рядок.
     """)
-    return
 
 
 @app.cell
@@ -84,13 +95,11 @@ def _():
     Проте створену змінну можна використовувати як вираз.
     Наприклад, так можна показати значення `message`:
     """)
-    return
 
 
 @app.cell
 def _(message):
     message
-    return
 
 
 @app.cell(hide_code=True)
@@ -98,19 +107,16 @@ def _():
     mo.md(r"""
     Змінні також можна використовувати у виразах з арифметичними операторами.
     """)
-    return
 
 
 @app.cell
 def _(n):
     n + 25
-    return
 
 
 @app.cell
 def _(pi):
     2 * pi
-    return
 
 
 @app.cell(hide_code=True)
@@ -118,19 +124,16 @@ def _():
     mo.md(r"""
     Змінну можна використовувати й під час виклику функції.
     """)
-    return
 
 
 @app.cell
 def _(pi):
     round(pi)
-    return
 
 
 @app.cell
 def _(message):
     len(message)
-    return
 
 
 @app.cell(hide_code=True)
@@ -140,10 +143,9 @@ def _():
 
     Поширений спосіб зображати змінні на папері — записати назву й провести стрілку до її значення.
     """)
-    return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(message, n, pi):
     bindings = [
         ("n", repr(n)),
@@ -156,7 +158,6 @@ def _(message, n, pi):
         for name, value in bindings
     )
     mo.Html(f'<div style="max-width:36em;padding:12px 16px;border:1px solid #78909c;border-radius:4px">{rows}</div>')
-    return
 
 
 @app.cell(hide_code=True)
@@ -165,7 +166,6 @@ def _():
     Такий рисунок називають **діаграмою стану**: він показує, у якому стані перебувають змінні (можна уявити це як їхній «стан свідомості»).
     У цій книжці діаграми стану допомагатимуть зображати, як Python зберігає змінні та їхні значення.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -183,7 +183,6 @@ def _():
     Якщо назвати змінну неправильно, виникне синтаксична помилка.
     Назва `million!` неправильна, бо містить знак пунктуації.
     """)
-    return
 
 
 @app.cell
@@ -194,7 +193,6 @@ def _():
     except SyntaxError as error:
         variable_name_error_1 = f"**SyntaxError:** `{error.msg}`"
     mo.md(variable_name_error_1)
-    return
 
 
 @app.cell(hide_code=True)
@@ -202,18 +200,14 @@ def _():
     mo.md(r"""
     Назва `76trombones` неправильна, бо починається з цифри.
     """)
-    return
 
 
-@app.cell
-def _():
-    variable_name_error_2 = ""
-    try:
-        compile("76trombones = 'big parade'", "<приклад>", "exec")
-    except SyntaxError as error:
-        variable_name_error_2 = f"**SyntaxError:** `{error.msg}`"
-    mo.md(variable_name_error_2)
-    return
+app._unparsable_cell(
+    r"""
+    76trombones = 'big parade'
+    """,
+    name="_",
+)
 
 
 @app.cell(hide_code=True)
@@ -221,18 +215,14 @@ def _():
     mo.md(r"""
     Назва `class` також неправильна, хоча причина може бути неочевидною.
     """)
-    return
 
 
-@app.cell
-def _():
-    variable_name_error_3 = ""
-    try:
-        compile("class = 'Self-Defence Against Fresh Fruit'", "<приклад>", "exec")
-    except SyntaxError as error:
-        variable_name_error_3 = f"**SyntaxError:** `{error.msg}`"
-    mo.md(variable_name_error_3)
-    return
+app._unparsable_cell(
+    r"""
+    class = 'Self-Defence Against Fresh Fruit'"
+    """,
+    name="_",
+)
 
 
 @app.cell(hide_code=True)
@@ -253,7 +243,6 @@ def _():
     async      elif       if         or         yield
     ```
     """)
-    return
 
 
 @app.cell
@@ -263,13 +252,11 @@ def _():
     from keyword import kwlist
     ```
     """)
-    return
 
 
 @app.cell
 def _():
     len(kwlist)
-    return
 
 
 @app.cell(hide_code=True)
@@ -277,7 +264,6 @@ def _():
     mo.md(r"""
     Вам не потрібно запам'ятовувати цей список. У більшості середовищ розробки ключові слова виділяються іншим кольором; якщо спробувати використати таке слово як назву змінної, ви це помітите.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -292,7 +278,6 @@ def _():
     import math
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -300,13 +285,11 @@ def _():
     mo.md(r"""
     **Модуль** — це набір змінних і функцій. Модуль `math` містить змінну `pi` зі значенням математичної сталої $\pi$. Подивімося на її значення:
     """)
-    return
 
 
 @app.cell
 def _():
     math.pi
-    return
 
 
 @app.cell(hide_code=True)
@@ -314,7 +297,6 @@ def _():
     mo.md(r"""
     Щоб звернутися до змінної з модуля, поставте **оператор крапки** (`.`) між назвою модуля та назвою змінної.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -323,13 +305,11 @@ def _():
     Модуль `math` також містить функції.
     Наприклад, `sqrt` обчислює квадратний корінь.
     """)
-    return
 
 
 @app.cell
 def _():
     math.sqrt(25)
-    return
 
 
 @app.cell(hide_code=True)
@@ -337,13 +317,11 @@ def _():
     mo.md(r"""
     Функція `pow` підносить одне число до степеня, заданого другим числом.
     """)
-    return
 
 
 @app.cell
 def _():
     math.pow(5, 2)
-    return
 
 
 @app.cell(hide_code=True)
@@ -352,7 +330,6 @@ def _():
     Тепер ми знаємо два способи піднести число до степеня: функцією `math.pow` або оператором піднесення до степеня `**`.
     Обидва способи правильні, але оператор використовують частіше.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -365,13 +342,11 @@ def _():
     Вираз також може містити значення, оператори, назви змінних і виклики функцій.
     Ось вираз із кількома такими елементами:
     """)
-    return
 
 
 @app.cell
 def _(n):
     19 + n + round(math.pi) * 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -385,7 +360,6 @@ def _():
     n = 17
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -393,7 +367,6 @@ def _():
     mo.md(r"""
     Так само інструкція `import` імпортує модуль, щоб ми могли користуватися його змінними й функціями, але не має видимого результату.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -401,7 +374,6 @@ def _():
     mo.md(r"""
     Обчислення значення виразу називається **обчисленням виразу** (англ. *evaluation*). Запуск інструкції називається **виконанням** (англ. *execution*).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -411,13 +383,11 @@ def _():
 
     Коли ви обчислюєте вираз, його результат показується на екрані.
     """)
-    return
 
 
 @app.cell
 def _(n):
     n + 1
-    return
 
 
 @app.cell(hide_code=True)
@@ -425,14 +395,12 @@ def _():
     mo.md(r"""
     Але якщо обчислити кілька виразів, буде показано лише значення останнього.
     """)
-    return
 
 
 @app.cell
 def _(n):
     n + 2
     n + 3
-    return
 
 
 @app.cell(hide_code=True)
@@ -440,14 +408,12 @@ def _():
     mo.md(r"""
     Щоб показати кілька значень, скористайтеся функцією `print`.
     """)
-    return
 
 
 @app.cell
 def _(n):
     print(n + 2)
     print(n + 3)
-    return
 
 
 @app.cell(hide_code=True)
@@ -455,14 +421,12 @@ def _():
     mo.md(r"""
     `print` працює також із числами з рухомою комою та рядками.
     """)
-    return
 
 
 @app.cell
 def _():
     print("The value of pi is approximately")
     print(math.pi)
-    return
 
 
 @app.cell(hide_code=True)
@@ -470,13 +434,11 @@ def _():
     mo.md(r"""
     Можна також передати `print` кілька значень, розділивши їх комами.
     """)
-    return
 
 
 @app.cell
 def _():
     print("The value of pi is approximately", math.pi)
-    return
 
 
 @app.cell(hide_code=True)
@@ -484,7 +446,6 @@ def _():
     mo.md(r"""
     Зверніть увагу: функція `print` вставляє між значеннями пробіл.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -497,13 +458,11 @@ def _():
 
     Деякі функції, які ми вже бачили, приймають лише один аргумент, наприклад `int`.
     """)
-    return
 
 
 @app.cell
 def _():
     int("101")
-    return
 
 
 @app.cell(hide_code=True)
@@ -511,13 +470,11 @@ def _():
     mo.md(r"""
     Деякі функції приймають два аргументи, наприклад `math.pow`.
     """)
-    return
 
 
 @app.cell
 def _():
     math.pow(5, 2)
-    return
 
 
 @app.cell(hide_code=True)
@@ -525,13 +482,11 @@ def _():
     mo.md(r"""
     Деякі функції можуть приймати додаткові аргументи, які не обов'язково задавати. Наприклад, `int` може приймати другий аргумент — основу системи числення.
     """)
-    return
 
 
 @app.cell
 def _():
     int("101", 2)
-    return
 
 
 @app.cell(hide_code=True)
@@ -539,13 +494,11 @@ def _():
     mo.md(r"""
     Послідовність цифр `101` у системі з основою 2 відповідає числу 5 у десятковій системі. Функція `round` теж має необов'язковий другий аргумент: кількість десяткових знаків для округлення.
     """)
-    return
 
 
 @app.cell
 def _():
     round(math.pi, 3)
-    return
 
 
 @app.cell(hide_code=True)
@@ -553,13 +506,11 @@ def _():
     mo.md(r"""
     Деякі функції можуть приймати будь-яку кількість аргументів, наприклад `print`.
     """)
-    return
 
 
 @app.cell
 def _():
     print("Any", "number", "of", "arguments")
-    return
 
 
 @app.cell(hide_code=True)
@@ -567,18 +518,11 @@ def _():
     mo.md(r"""
     Якщо передати функції забагато аргументів, виникне `TypeError`.
     """)
-    return
 
 
 @app.cell
 def _():
-    too_many_arguments = ""
-    try:
-        float("123.0", 2)
-    except TypeError as error:
-        too_many_arguments = f"**TypeError:** `{error}`"
-    mo.md(too_many_arguments)
-    return
+    float("123.0", 2)
 
 
 @app.cell(hide_code=True)
@@ -586,18 +530,11 @@ def _():
     mo.md(r"""
     Якщо передати замало аргументів, також виникне `TypeError`.
     """)
-    return
 
 
 @app.cell
 def _():
-    too_few_arguments = ""
-    try:
-        math.pow(2)
-    except TypeError as error:
-        too_few_arguments = f"**TypeError:** `{error}`"
-    mo.md(too_few_arguments)
-    return
+    math.pow(2)
 
 
 @app.cell(hide_code=True)
@@ -605,7 +542,6 @@ def _():
     mo.md(r"""
     `TypeError` виникне й тоді, коли передати аргумент такого типу, з яким функція не вміє працювати.
     """)
-    return
 
 
 @app.cell
@@ -616,7 +552,6 @@ def _():
     except TypeError as error:
         wrong_argument_type = f"**TypeError:** `{error}`"
     mo.md(wrong_argument_type)
-    return
 
 
 @app.cell(hide_code=True)
@@ -624,7 +559,6 @@ def _():
     mo.md(r"""
     Такі перевірки можуть дратувати, коли ви лише починаєте, але вони допомагають знаходити й виправляти помилки.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -638,14 +572,12 @@ def _():
     Через це корисно додавати до програм пояснення природною мовою.
     Такі пояснення називають **коментарями**; вони починаються зі знака `#`.
     """)
-    return
 
 
 @app.cell
 def _():
     # кількість секунд у 42 хвилинах і 42 секундах
     seconds = 42 * 60 + 42
-    return
 
 
 @app.cell(hide_code=True)
@@ -653,13 +585,11 @@ def _():
     mo.md(r"""
     У цьому прикладі коментар розміщений на окремому рядку. Його також можна додати в кінці рядка:
     """)
-    return
 
 
 @app.cell
 def _():
     miles = 10 / 1.61  # 10 кілометрів у милях
-    return
 
 
 @app.cell(hide_code=True)
@@ -672,7 +602,6 @@ def _():
 
     Цей коментар повторює код і не додає користі:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -682,7 +611,6 @@ def _():
     v = 8  # присвоїти v значення 8
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -690,7 +618,6 @@ def _():
     mo.md(r"""
     А цей коментар містить корисну інформацію, якої немає в коді:
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -700,7 +627,6 @@ def _():
     v = 8  # швидкість у милях за годину
     ```
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -709,7 +635,6 @@ def _():
     Вдалі назви змінних зменшують потребу в коментарях.
     Але довгі назви можуть ускладнити читання складних виразів, тож тут доводиться шукати баланс.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -731,18 +656,14 @@ def _():
 
     Як ми вже бачили, неправильна назва змінної спричиняє синтаксичну помилку.
     """)
-    return
 
 
-@app.cell
-def _():
-    syntax_error_example = ""
-    try:
-        compile("million! = 1000000", "<приклад>", "exec")
-    except SyntaxError as error:
-        syntax_error_example = f"**SyntaxError:** `{error.msg}`"
-    mo.md(syntax_error_example)
-    return
+app._unparsable_cell(
+    r"""
+    million! = 1000000
+    """,
+    name="_",
+)
 
 
 @app.cell(hide_code=True)
@@ -750,18 +671,11 @@ def _():
     mo.md(r"""
     Якщо використати оператор із типом, якому він не підходить, це помилка часу виконання.
     """)
-    return
 
 
 @app.cell
 def _():
-    runtime_error_example = ""
-    try:
-        "126" / 3
-    except TypeError as error:
-        runtime_error_example = f"**TypeError:** `{error}`"
-    mo.md(runtime_error_example)
-    return
+    "126" / 3
 
 
 @app.cell(hide_code=True)
@@ -769,13 +683,11 @@ def _():
     mo.md(r"""
     Нарешті, розгляньмо семантичну помилку. Припустімо, ми хочемо знайти середнє арифметичне чисел `1` і `3`, але забуваємо про порядок операцій і записуємо так:
     """)
-    return
 
 
 @app.cell
 def _():
     1 + 3 / 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -785,7 +697,6 @@ def _():
     Але результат не є середнім чисел `1` і `3`, тож програма неправильна.
     Це **семантична помилка**: програма виконується, але не робить того, що задумано.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -823,7 +734,6 @@ def _():
 
     **семантична помилка:** помилка, через яку програма робить не те, що потрібно, але не показує повідомлення про помилку.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -849,7 +759,6 @@ def _():
     У цьому розділі ми імпортували модуль `math` і використовували деякі його змінні та функції.
     Запитайте: «Які змінні й функції є в модулі `math`?» і «Які модулі Python, крім `math`, належать до стандартної бібліотеки?»
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -867,7 +776,6 @@ def _():
     - А що станеться, якщо наприкінці інструкції поставити крапку?
     - Що станеться, якщо неправильно написати назву модуля й спробувати імпортувати `maath`?
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -883,14 +791,12 @@ def _():
     Покажіть результат.
     Коментарями зазначте, що `radius` вимірюється в сантиметрах, а `volume` — у кубічних сантиметрах.
     """)
-    return
 
 
 @app.cell
 def _():
     solution_1 = None
     solution_1
-    return
 
 
 @app.cell(hide_code=True)
@@ -905,14 +811,12 @@ def _():
     Результат має бути близьким до 1.
     Він може бути не рівно 1, бо арифметика з рухомою комою не точна й дає лише наближені результати.
     """)
-    return
 
 
 @app.cell
 def _():
     solution_2 = None
     solution_2
-    return
 
 
 @app.cell(hide_code=True)
@@ -929,28 +833,24 @@ def _():
     Можливо, останній результат трохи відрізнятиметься від двох попередніх.
     Спробуйте з'ясувати, який результат правильний.
     """)
-    return
 
 
 @app.cell
 def _():
     solution_3 = None
     solution_3
-    return
 
 
 @app.cell
 def _():
     solution_4 = None
     solution_4
-    return
 
 
 @app.cell
 def _():
     solution_5 = None
     solution_5
-    return
 
 
 @app.cell(hide_code=True)
@@ -963,8 +863,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap02.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_01.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_03.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

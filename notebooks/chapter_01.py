@@ -1,14 +1,28 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 1, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
     import marimo as mo
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_02.py/wasm)
+    """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -21,7 +35,6 @@ def _():
     Для порівняння доступний [оригінальний зошит Jupyter англійською мовою](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap01.ipynb).
     Виконуйте комірки послідовно за допомогою кнопки запуску.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -43,7 +56,6 @@ def _():
     Ви почнете опановувати й термінологію програмування: оператор, вираз, значення та тип.
     Ці слова потрібні, щоб розуміти решту книжки, спілкуватися з іншими програмістами й користуватися віртуальними помічниками.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -54,13 +66,11 @@ def _():
     **Арифметичний оператор** — це символ, який позначає арифметичне обчислення.
     Наприклад, знак `+` виконує додавання.
     """)
-    return
 
 
 @app.cell
 def _():
     30 + 12
-    return
 
 
 @app.cell(hide_code=True)
@@ -68,13 +78,11 @@ def _():
     mo.md(r"""
     Знак `-` — це оператор віднімання.
     """)
-    return
 
 
 @app.cell
 def _():
     43 - 1
-    return
 
 
 @app.cell(hide_code=True)
@@ -82,13 +90,11 @@ def _():
     mo.md(r"""
     Зірочка `*` виконує множення.
     """)
-    return
 
 
 @app.cell
 def _():
     6 * 7
-    return
 
 
 @app.cell(hide_code=True)
@@ -96,13 +102,11 @@ def _():
     mo.md(r"""
     Скісна риска `/` виконує ділення:
     """)
-    return
 
 
 @app.cell
 def _():
     84 / 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -119,13 +123,11 @@ def _():
     Для **цілочисельного ділення** Python має оператор `//`.
     Його результат завжди цілий.
     """)
-    return
 
 
 @app.cell
 def _():
     84 // 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -133,13 +135,11 @@ def _():
     mo.md(r"""
     Цілочисельне ділення також називають **діленням із округленням униз**: результат завжди округлюється до меншого цілого.
     """)
-    return
 
 
 @app.cell
 def _():
     85 // 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -147,13 +147,11 @@ def _():
     mo.md(r"""
     Нарешті, оператор `**` виконує піднесення до степеня, тобто підносить число до заданого степеня:
     """)
-    return
 
 
 @app.cell
 def _():
     7**2
-    return
 
 
 @app.cell(hide_code=True)
@@ -162,13 +160,11 @@ def _():
     У деяких інших мовах каретку `^` використовують для піднесення до степеня, але в Python це побітовий оператор XOR.
     Якщо ви ще не знайомі з побітовими операторами, результат може здивувати:
     """)
-    return
 
 
 @app.cell
 def _():
     7 ^ 2
-    return
 
 
 @app.cell(hide_code=True)
@@ -176,7 +172,6 @@ def _():
     mo.md(r"""
     У цій книжці ми не розглядатимемо побітові оператори, але прочитати про них можна [тут](https://wiki.python.org/moin/BitwiseOperators).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -188,13 +183,11 @@ def _():
     Вираз може містити будь-яку кількість операторів і чисел.
     Наприклад, ось вираз із двома операторами.
     """)
-    return
 
 
 @app.cell
 def _():
     6 + 6**2
-    return
 
 
 @app.cell(hide_code=True)
@@ -205,13 +198,11 @@ def _():
 
     У наступному прикладі множення виконується раніше за додавання.
     """)
-    return
 
 
 @app.cell
 def _():
     12 + 5 * 6
-    return
 
 
 @app.cell(hide_code=True)
@@ -219,13 +210,11 @@ def _():
     mo.md(r"""
     Якщо потрібно спочатку виконати додавання, використайте дужки.
     """)
-    return
 
 
 @app.cell
 def _():
     (12 + 5) * 6
-    return
 
 
 @app.cell(hide_code=True)
@@ -233,7 +222,6 @@ def _():
     mo.md(r"""
     Кожен вираз має **значення**. Наприклад, значення виразу `6 * 7` дорівнює `42`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -244,19 +232,16 @@ def _():
     Крім арифметичних операторів, Python має кілька **функцій** для роботи з числами.
     Наприклад, функція `round` приймає число з рухомою комою й округлює його до найближчого цілого.
     """)
-    return
 
 
 @app.cell
 def _():
     round(42.4)
-    return
 
 
 @app.cell
 def _():
     round(42.6)
-    return
 
 
 @app.cell(hide_code=True)
@@ -264,13 +249,11 @@ def _():
     mo.md(r"""
     Функція `abs` обчислює абсолютне значення числа. Для додатного числа абсолютне значення дорівнює самому числу.
     """)
-    return
 
 
 @app.cell
 def _():
     abs(42)
-    return
 
 
 @app.cell(hide_code=True)
@@ -278,13 +261,11 @@ def _():
     mo.md(r"""
     Для від'ємного числа абсолютне значення є додатним.
     """)
-    return
 
 
 @app.cell
 def _():
     abs(-42)
-    return
 
 
 @app.cell(hide_code=True)
@@ -296,7 +277,6 @@ def _():
     Для виклику потрібні дужки.
     Якщо їх пропустити, Python повідомить про помилку.
     """)
-    return
 
 
 @app.cell
@@ -307,7 +287,6 @@ def _():
     except SyntaxError as error:
         function_syntax_error = f"**SyntaxError:** `{error.msg}`"
     mo.md(function_syntax_error)
-    return
 
 
 @app.cell(hide_code=True)
@@ -318,13 +297,11 @@ def _():
 
     Подивімося, що станеться, якщо пропустити і дужки, і значення.
     """)
-    return
 
 
 @app.cell
 def _():
     abs
-    return
 
 
 @app.cell(hide_code=True)
@@ -333,7 +310,6 @@ def _():
     Сама назва функції є допустимим виразом і має значення.
     Під час показу Python повідомляє, що `abs` — це функція, та додає відомості, які ми розглянемо пізніше.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -344,13 +320,11 @@ def _():
     Крім чисел, Python може подавати послідовності літер, які називають **рядками**: літери з'єднані в послідовність, наче намистини на нитці.
     Щоб записати рядок, візьміть послідовність літер у прямі лапки.
     """)
-    return
 
 
 @app.cell
 def _():
     "Hello"  # noqa: D300, D400, D415
-    return
 
 
 @app.cell(hide_code=True)
@@ -358,13 +332,11 @@ def _():
     mo.md(r"""
     Можна також використовувати подвійні лапки.
     """)
-    return
 
 
 @app.cell
 def _():
     "world"  # noqa: D300, D400, D403, D415
-    return
 
 
 @app.cell(hide_code=True)
@@ -372,13 +344,11 @@ def _():
     mo.md(r"""
     Подвійні лапки зручні, коли рядок містить апостроф, який виглядає так само, як пряма одинарна лапка.
     """)
-    return
 
 
 @app.cell
 def _():
     "it's a small"  # noqa: D300, D400, D403, D415
-    return
 
 
 @app.cell(hide_code=True)
@@ -386,13 +356,11 @@ def _():
     mo.md(r"""
     Рядки також можуть містити пробіли, розділові знаки й цифри.
     """)
-    return
 
 
 @app.cell
 def _():
     "Well,"  # noqa: D300, D400, D415
-    return
 
 
 @app.cell(hide_code=True)
@@ -400,13 +368,11 @@ def _():
     mo.md(r"""
     Оператор `+` працює з рядками: він об'єднує два рядки в один. Це називається **конкатенацією**.
     """)
-    return
 
 
 @app.cell
 def _():
     "Well, " + "it's a small " + "world."
-    return
 
 
 @app.cell(hide_code=True)
@@ -414,13 +380,11 @@ def _():
     mo.md(r"""
     Оператор `*` теж працює з рядками: він створює кілька копій рядка й об'єднує їх.
     """)
-    return
 
 
 @app.cell
 def _():
     "Spam, " * 4
-    return
 
 
 @app.cell(hide_code=True)
@@ -430,13 +394,11 @@ def _():
 
     Python має функцію `len`, яка обчислює довжину рядка.
     """)
-    return
 
 
 @app.cell
 def _():
     len("Spam")
-    return
 
 
 @app.cell(hide_code=True)
@@ -447,18 +409,14 @@ def _():
     Створюючи рядок, використовуйте прямі лапки.
     Зворотна лапка, або бектик, спричиняє синтаксичну помилку.
     """)
-    return
 
 
-@app.cell
-def _():
-    backtick_syntax_error = ""
-    try:
-        compile("`Hello`", "<приклад>", "eval")
-    except SyntaxError as error:
-        backtick_syntax_error = f"**SyntaxError:** `{error.msg}`"
-    mo.md(backtick_syntax_error)
-    return
+app._unparsable_cell(
+    r"""
+    `Hello` # noqa
+    """,
+    name="_",
+)
 
 
 @app.cell(hide_code=True)
@@ -466,18 +424,14 @@ def _():
     mo.md(r"""
     Типографські, або вигнуті, лапки також не можна використовувати для створення рядка.
     """)
-    return
 
 
-@app.cell
-def _():
-    curly_quote_syntax_error = ""
-    try:
-        compile("‘Hello’", "<приклад>", "eval")
-    except SyntaxError as error:
-        curly_quote_syntax_error = f"**SyntaxError:** `{error.msg}`"
-    mo.md(curly_quote_syntax_error)
-    return
+app._unparsable_cell(
+    r"""
+    ‘Hello’ # noqa
+    """,
+    name="_",
+)
 
 
 @app.cell(hide_code=True)
@@ -497,13 +451,11 @@ def _():
     Функція `type` показує тип будь-якого значення в Python.
     Тип цілого числа — `int`.
     """)
-    return
 
 
 @app.cell
 def _():
     type(2)  # noqa: UP003
-    return
 
 
 @app.cell(hide_code=True)
@@ -511,13 +463,11 @@ def _():
     mo.md(r"""
     Тип числа з рухомою комою — `float`.
     """)
-    return
 
 
 @app.cell
 def _():
     type(42.0)  # noqa: UP003
-    return
 
 
 @app.cell(hide_code=True)
@@ -525,13 +475,11 @@ def _():
     mo.md(r"""
     А тип рядка — `str`.
     """)
-    return
 
 
 @app.cell
 def _():
     type("Hello, World!")  # noqa: UP003
-    return
 
 
 @app.cell(hide_code=True)
@@ -540,13 +488,11 @@ def _():
     Типи `int`, `float` і `str` можна використовувати як функції.
     Наприклад, `int` приймає число з рухомою комою та перетворює його на ціле, завжди округлюючи вниз.
     """)
-    return
 
 
 @app.cell
 def _():
     int(42.9)
-    return
 
 
 @app.cell(hide_code=True)
@@ -554,13 +500,11 @@ def _():
     mo.md(r"""
     Функція `float` перетворює ціле число на число з рухомою комою.
     """)
-    return
 
 
 @app.cell
 def _():
     float(42)
-    return
 
 
 @app.cell(hide_code=True)
@@ -569,13 +513,11 @@ def _():
     Ось дещо, що може збити з пантелику.
     Що вийде, якщо взяти послідовність цифр у лапки?
     """)
-    return
 
 
 @app.cell
 def _():
     "126"  # noqa: D300, D400, D415
-    return
 
 
 @app.cell(hide_code=True)
@@ -583,13 +525,11 @@ def _():
     mo.md(r"""
     Цей запис схожий на число, але насправді це рядок.
     """)
-    return
 
 
 @app.cell
 def _():
     type("126")  # noqa: UP003
-    return
 
 
 @app.cell(hide_code=True)
@@ -597,18 +537,11 @@ def _():
     mo.md(r"""
     Якщо спробувати використати цей рядок як число, може виникнути помилка.
     """)
-    return
 
 
 @app.cell
 def _():
-    string_division_error = ""
-    try:
-        "126" / 3
-    except TypeError as error:
-        string_division_error = f"**TypeError:** `{error}`"
-    mo.md(string_division_error)
-    return
+    "126" / 3 # noqa
 
 
 @app.cell(hide_code=True)
@@ -620,13 +553,11 @@ def _():
 
     Якщо рядок містить цифри, функція `int` перетворить його на ціле число.
     """)
-    return
 
 
 @app.cell
 def _():
     int("126") / 3
-    return
 
 
 @app.cell(hide_code=True)
@@ -634,13 +565,11 @@ def _():
     mo.md(r"""
     Якщо рядок містить цифри й десяткову крапку, функція `float` перетворить його на число з рухомою комою.
     """)
-    return
 
 
 @app.cell
 def _():
     float("12.6")
-    return
 
 
 @app.cell(hide_code=True)
@@ -649,13 +578,11 @@ def _():
     Записуючи велике ціле число, можна захотіти відокремити групи цифр комами, як у `1,000,000`.
     У Python це допустимий вираз, але його результат — не ціле число.
     """)
-    return
 
 
 @app.cell
 def _():
     1, 000, 000
-    return
 
 
 @app.cell(hide_code=True)
@@ -666,13 +593,11 @@ def _():
 
     Щоб числа було легше читати, використовуйте підкреслення.
     """)
-    return
 
 
 @app.cell
 def _():
     1_000_000
-    return
 
 
 @app.cell(hide_code=True)
@@ -687,7 +612,6 @@ def _():
     Наприклад, математична нотація — формальна мова, особливо зручна для позначення зв'язків між числами й символами.
     Так само мови програмування створили для запису обчислень.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -702,7 +626,6 @@ def _():
     - **Буквальність.** У природних мовах є ідіоми й метафори.
       Формальні мови означають саме те, що в них записано.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -713,7 +636,6 @@ def _():
     Важлива також структура, тож не завжди варто читати програму лише згори вниз і зліва направо.
     Нарешті, мають значення деталі: невеликі помилки в написанні й пунктуації, які можна не помітити в природній мові, у формальній можуть усе змінити.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -737,7 +659,6 @@ def _():
     Наприкінці кожного розділу є подібні поради з налагодження.
     Сподіваюся, вони вам допоможуть.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -783,7 +704,6 @@ def _():
 
     **налагодження:** процес пошуку й виправлення помилок.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -801,7 +721,6 @@ def _():
     Якщо вправа не виходить, попросіть підказку.
     У кожному розділі є вправи для роботи з помічником, але спершу спробуйте розібратися самостійно й подивіться, що вам допомагає.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -818,7 +737,6 @@ def _():
     - Є ще один арифметичний оператор, про який ми не говорили.
       Запитайте: «Що таке оператор остачі від ділення в Python?»
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -826,7 +744,6 @@ def _():
     mo.md(r"""
     Більшість віртуальних помічників досить надійно відповідають на запитання про Python. Але вони теж помиляються. Якщо отримаєте код від чатбота, перевірте його запуском.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -838,19 +755,16 @@ def _():
     Іноді результат округлюється вгору, а іноді — вниз.
     Перевірте приклади й спробуйте знайти правило.
     """)
-    return
 
 
 @app.cell
 def _():
     round(42.5)
-    return
 
 
 @app.cell
 def _():
     round(43.5)
-    return
 
 
 @app.cell(hide_code=True)
@@ -858,7 +772,6 @@ def _():
     mo.md(r"""
     Якщо цікаво, запитайте віртуального помічника: «Python округлює числа, що закінчуються на 0.5, вгору чи вниз?»
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -876,7 +789,6 @@ def _():
     2. Що станеться, якщо записати два значення без оператора між ними, наприклад `4 2`?
     3. Що станеться, якщо у виклику на зразок `round(42.5)` пропустити одну або обидві дужки?
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -897,7 +809,6 @@ def _():
     - `int`
     - `type`
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -916,56 +827,48 @@ def _():
     Якщо ви вже знаєте змінні, скористайтеся ними.
     Якщо ні, виконайте вправу без змінних — у наступному розділі ми їх розглянемо.
     """)
-    return
 
 
 @app.cell
 def _():
     solution_1 = None
     solution_1
-    return
 
 
 @app.cell
 def _():
     solution_2 = None
     solution_2
-    return
 
 
 @app.cell
 def _():
     solution_3 = None
     solution_3
-    return
 
 
 @app.cell
 def _():
     solution_4 = None
     solution_4
-    return
 
 
 @app.cell
 def _():
     solution_5 = None
     solution_5
-    return
 
 
 @app.cell
 def _():
     solution_6 = None
     solution_6
-    return
 
 
 @app.cell
 def _():
     solution_7 = None
     solution_7
-    return
 
 
 @app.cell(hide_code=True)
@@ -978,8 +881,14 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap01.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_02.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

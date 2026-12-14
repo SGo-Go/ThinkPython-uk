@@ -1,10 +1,15 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 4, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
@@ -79,6 +84,16 @@ with app.setup(hide_code=True):
 @app.cell(hide_code=True)
 def _():
     mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_03.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_05.py/wasm)
+    """)
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
     # Функції та інтерфейси
 
     У цьому розділі розглянемо модуль `jupyturtle`, за допомогою якого можна створювати прості малюнки, даючи вказівки уявній черепашці.
@@ -86,7 +101,6 @@ def _():
 
     У цьому зошиті черепашку малює сумісна реалізація на SVG; її команди й навчальні приклади відповідають `jupyturtle`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -96,7 +110,6 @@ def _():
 
     Щоб користуватися модулем `jupyturtle`, його потрібно імпортувати.
     """)
-    return
 
 
 @app.cell
@@ -104,7 +117,6 @@ def _():
     make_turtle()
     forward(100)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -119,7 +131,6 @@ def _():
     Ми багато разів використовуватимемо функції з `jupyturtle`.
     Щоб не писати назву модуля щоразу, можна імпортувати потрібні функції окремо.
     """)
-    return
 
 
 @app.cell
@@ -127,7 +138,6 @@ def _():
     make_turtle()
     forward(100)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -135,7 +145,6 @@ def _():
     mo.md(r"""
     Тепер імпортуймо ще дві потрібні функції — `left` і `right`.
     """)
-    return
 
 
 @app.cell
@@ -145,7 +154,6 @@ def _():
     left(90)
     forward(50)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -153,7 +161,6 @@ def _():
     mo.md(r"""
     Ця програма пересуває черепашку на схід, а потім на північ, залишаючи два відрізки. Перш ніж продовжити, спробуйте змінити попередню програму так, щоб вона намалювала квадрат.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -163,7 +170,6 @@ def _():
 
     Ось один зі способів намалювати квадрат.
     """)
-    return
 
 
 @app.cell
@@ -178,7 +184,6 @@ def _():
     forward(50)
     left(90)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -186,7 +191,6 @@ def _():
     mo.md(r"""
     Оскільки в цій програмі одна й та сама пара рядків повторюється чотири рази, те саме можна записати коротше циклом `for`.
     """)
-    return
 
 
 @app.cell
@@ -196,7 +200,6 @@ def _():
         forward(50)
         left(90)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -206,7 +209,6 @@ def _():
 
     Візьмімо код малювання квадрата з попереднього розділу й помістімо його у функцію `square`.
     """)
-    return
 
 
 @app.function
@@ -221,7 +223,6 @@ def _():
     mo.md(r"""
     Тепер можна викликати функцію так:
     """)
-    return
 
 
 @app.cell
@@ -229,7 +230,6 @@ def _():
     make_turtle()
     square()
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -242,7 +242,6 @@ def _():
     У цій версії довжина сторони квадрата завжди дорівнює `50`.
     Щоб малювати квадрати різних розмірів, передаватимемо довжину сторони як параметр.
     """)
-    return
 
 
 @app.function
@@ -257,7 +256,6 @@ def _():
     mo.md(r"""
     Тепер можна малювати квадрати різного розміру.
     """)
-    return
 
 
 @app.cell
@@ -266,7 +264,6 @@ def _():
     square_with_length(30)
     square_with_length(60)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -278,7 +275,6 @@ def _():
     Додавши ще один параметр, можна зробити функцію ще загальнішою.
     Наступна функція малює правильний багатокутник із заданою кількістю сторін.
     """)
-    return
 
 
 @app.function
@@ -294,7 +290,6 @@ def _():
     mo.md(r"""
     У правильного багатокутника з `n` сторонами кут повороту між сусідніми сторонами дорівнює `360 / n` градусів. Наступний приклад малює семикутник зі стороною завдовжки `30`.
     """)
-    return
 
 
 @app.cell
@@ -302,7 +297,6 @@ def _():
     make_turtle()
     polygon(7, 30)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -310,7 +304,6 @@ def _():
     mo.md(r"""
     Коли функція має кілька числових аргументів, легко забути, що вони означають і в якому порядку їх передавати. Можна вказати назви параметрів безпосередньо у виклику.
     """)
-    return
 
 
 @app.cell
@@ -318,7 +311,6 @@ def _():
     make_turtle()
     polygon(n=7, length=30)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -329,7 +321,6 @@ def _():
 
     Оператор присвоєння `=` нагадує, як пов'язані аргументи й параметри: під час виклику функції аргументи присвоюються параметрам.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -340,7 +331,6 @@ def _():
     Коло можна наближено намалювати багатокутником із великою кількістю коротких сторін, які важко розрізнити.
     Наступна функція використовує `polygon` для малювання 30-кутника, який наближує коло.
     """)
-    return
 
 
 @app.function
@@ -362,7 +352,6 @@ def _():
     Щоб пришвидшити його, модуль `jupyturtle` дозволяє задати іменований аргумент `delay` у `make_turtle`: це час у секундах між кроками.
     Типове значення — `0.2` секунди; значення `0.02` пришвидшує малювання приблизно вдесятеро.
     """)
-    return
 
 
 @app.cell
@@ -370,7 +359,6 @@ def _():
     make_turtle()
     circle_polygon(30)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -378,7 +366,6 @@ def _():
     mo.md(r"""
     Обмеження цього розв'язку в тому, що `n` — стала величина. Для дуже великих кіл сторони будуть задовгими, а для малих ми витрачатимемо час на надто короткі відрізки. Можна узагальнити функцію, додавши `n` як параметр, але поки залишмо її простою.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -393,7 +380,6 @@ def _():
     Але функцію `arc` не можна побудувати за допомогою `polygon`.
     Замість цього створімо загальнішу версію `polygon` під назвою `polyline`.
     """)
-    return
 
 
 @app.function
@@ -408,7 +394,6 @@ def _():
     mo.md(r"""
     `polyline` приймає кількість відрізків `n`, довжину відрізків `length` і кут між ними `angle`. Тепер перепишімо `polygon`, щоб він використовував `polyline`.
     """)
-    return
 
 
 @app.function
@@ -422,7 +407,6 @@ def _():
     mo.md(r"""
     А `polyline` допоможе написати функцію `arc`.
     """)
-    return
 
 
 @app.function
@@ -439,7 +423,6 @@ def _():
     mo.md(r"""
     `arc` подібна до `circle`, але обчислює `arc_length` — частину довжини кола.
     """)
-    return
 
 
 @app.function
@@ -452,7 +435,6 @@ def _():
     mo.md(r"""
     Нарешті, перевірмо ці функції, намалювавши щось схоже на равлика. За `delay=0` черепашка рухається якнайшвидше.
     """)
-    return
 
 
 @app.cell
@@ -462,7 +444,6 @@ def _():
     arc(radius=70, angle=70)
     circle_via_arc(radius=10)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -475,7 +456,6 @@ def _():
     Але часто на початку проєкту ще недостатньо відомо, щоб спроєктувати всі функції.
     Під час програмування ми краще розуміємо задачу, тож іноді рефакторинг свідчить про те, що ми чогось навчилися.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -492,7 +472,6 @@ def _():
     | `arc` | `radius = 30`, `angle = 360` |
     | `polyline` | `n = 60`, `length ≈ 3.04`, `angle ≈ 5.8` |
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -501,7 +480,6 @@ def _():
     Зверніть увагу: значення `angle` у `polyline` відрізняється від значення `angle` у `arc`.
     Параметри локальні: однакові назви параметрів у різних функціях позначають різні змінні, які можуть мати різні значення.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -522,7 +500,6 @@ def _():
     Цей підхід має недоліки, до яких ми повернемося пізніше, але він корисний, коли заздалегідь незрозуміло, як поділити програму на функції.
     Він дозволяє проєктувати програму поступово.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -535,7 +512,6 @@ def _():
 
     Ось перша версія `circle`, яка використовувала `polygon`.
     """)
-    return
 
 
 @app.function
@@ -551,7 +527,6 @@ def _():
     mo.md(r"""
     А ось переписана версія, яка використовує `arc`.
     """)
-    return
 
 
 @app.function
@@ -564,7 +539,6 @@ def _():
     mo.md(r"""
     Ці дві функції мають однаковий інтерфейс: вони приймають однакові параметри й виконують ту саму дію, але мають різні реалізації.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -575,7 +549,6 @@ def _():
     **Рядок документації** (*docstring*) — це рядок на початку функції, який пояснює її інтерфейс (`doc` — скорочення від *documentation*, документація).
     Ось приклад:
     """)
-    return
 
 
 @app.function
@@ -606,7 +579,6 @@ def _():
     Така документація — важлива частина проєктування інтерфейсу.
     Добре спроєктований інтерфейс легко пояснити; якщо функцію важко описати, можливо, її інтерфейс варто поліпшити.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -629,7 +601,6 @@ def _():
     Якщо передумови виконано, але післяумови не виконано, помилка у функції.
     Чіткі передумови й післяумови допомагають налагоджувати програму.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -659,7 +630,6 @@ def _():
 
     **післяумова:** вимога, яку функція має виконати до завершення роботи.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -677,7 +647,6 @@ def _():
 
     Наступна функція використовує їх, щоб пересунути черепашку без сліду.
     """)
-    return
 
 
 @app.function
@@ -699,7 +668,6 @@ def _():
     Напишіть функцію `rectangle`, яка малює прямокутник із заданими довжинами сторін.
     Наприклад, можна намалювати прямокутник завширшки `80` і заввишки `40`.
     """)
-    return
 
 
 @app.function
@@ -713,7 +681,6 @@ def _():
     mo.md(r"""
     Перевірте функцію:
     """)
-    return
 
 
 @app.cell
@@ -721,7 +688,6 @@ def _():
     make_turtle()
     rectangle(80, 40)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -732,7 +698,6 @@ def _():
     Напишіть функцію `rhombus`, яка малює ромб із заданою довжиною сторони й внутрішнім кутом.
     Наприклад, можна намалювати ромб зі стороною `50` і кутом `60` градусів.
     """)
-    return
 
 
 @app.function
@@ -746,7 +711,6 @@ def _():
     mo.md(r"""
     Перевірте функцію:
     """)
-    return
 
 
 @app.cell
@@ -754,7 +718,6 @@ def _():
     make_turtle()
     rhombus(50, 60)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -765,7 +728,6 @@ def _():
     Напишіть загальнішу функцію `parallelogram`, яка малює паралелограм.
     Потім перепишіть `rectangle` і `rhombus`, щоб вони використовували `parallelogram`.
     """)
-    return
 
 
 @app.function
@@ -791,7 +753,6 @@ def _():
     mo.md(r"""
     Перевірте функції:
     """)
-    return
 
 
 @app.cell
@@ -804,7 +765,6 @@ def _():
     jump(80)
     parallelogram(80, 50, 60)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -818,7 +778,6 @@ def _():
 
     Підказка: напишіть `triangle`, яка малює один трикутний сектор, а потім `draw_pie`, яка використовує `triangle`.
     """)
-    return
 
 
 @app.function
@@ -838,7 +797,6 @@ def _():
     mo.md(r"""
     Перевірте функції:
     """)
-    return
 
 
 @app.cell
@@ -852,7 +810,6 @@ def _():
     jump(2 * size)
     draw_pie(7, size)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -866,7 +823,6 @@ def _():
 
     Підказка: використайте `arc`, щоб написати `petal` — функцію для малювання однієї пелюстки.
     """)
-    return
 
 
 @app.function
@@ -889,7 +845,6 @@ def _():
     У `jupyturtle` аргумент `auto_render=False` вимикає оновлення після кожного кроку; наприкінці викличте `render`.
     Під час налагодження можна прибрати `auto_render=False`.
     """)
-    return
 
 
 @app.cell
@@ -900,7 +855,6 @@ def _():
     jump(120)
     flower(9, 40, 85)
     render()
-    return
 
 
 @app.cell(hide_code=True)
@@ -939,14 +893,12 @@ def _():
     Скопіюйте код від помічника й перевірте, чи вдасться його запустити.
     Якщо відповідь не допомогла, змініть запит.
     """)
-    return
 
 
 @app.cell
 def _():
     # Вставте сюди розв'язання.
     print("Напишіть тут функцію для малювання спіралі.")
-    return
 
 
 @app.cell(hide_code=True)
@@ -959,8 +911,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap04.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_03.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_05.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":

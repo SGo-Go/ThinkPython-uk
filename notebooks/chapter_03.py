@@ -1,16 +1,31 @@
-# Ukrainian translation of Think Python by Allen B. Downey, 3rd edition, by SGo-Go.
-# Licensed under CC BY-NC-SA 4.0.
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+# ]
+# ///
+# Original work: Think Python, 3rd edition by Allen B. Downey; Ukrainian translation and Marimo adaptation by SGo-Go.
+# Book text and translation: CC BY-NC-SA 4.0 (see LICENSE); Python code: MIT where applicable (see LICENSE-CODE).
 """Ukrainian translation of Think Python, Chapter 3, adapted for Marimo."""
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 with app.setup(hide_code=True):
     import traceback
 
     import marimo as mo
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_02.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_04.py/wasm)
+    """)
 
 
 @app.cell(hide_code=True)
@@ -29,7 +44,6 @@ def _():
 
     У цьому розділі з'явиться й нова інструкція — цикл `for`, який повторює обчислення.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -40,7 +54,6 @@ def _():
     **Визначення функції** задає назву нової функції та послідовність інструкцій, які виконуються під час її виклику.
     Ось приклад:
     """)
-    return
 
 
 @app.function
@@ -65,13 +78,11 @@ def _():
 
     Визначення створює **об'єкт-функцію**, який можна показати так:
     """)
-    return
 
 
 @app.cell
 def _():
     print_lyrics
-    return
 
 
 @app.cell(hide_code=True)
@@ -79,7 +90,6 @@ def _():
     mo.md(r"""
     Результат показує, що `print_lyrics` — функція без аргументів. `__main__` — назва модуля, у якому її визначено.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -87,13 +97,11 @@ def _():
     mo.md(r"""
     Тепер визначену функцію можна викликати так само, як вбудовану функцію Python.
     """)
-    return
 
 
 @app.cell
 def _():
     print_lyrics()
-    return
 
 
 @app.cell(hide_code=True)
@@ -101,7 +109,6 @@ def _():
     mo.md(r"""
     Під час запуску функція виконує інструкції з тіла й показує дві короткі фрази.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -115,7 +122,6 @@ def _():
 
     Ось визначення функції, яка приймає аргумент:
     """)
-    return
 
 
 @app.function
@@ -129,13 +135,11 @@ def _():
     mo.md(r"""
     Назва змінної в дужках — це **параметр**. Під час виклику функції значення аргументу присвоюється параметру. Наприклад:
     """)
-    return
 
 
 @app.cell
 def _():
     print_twice("Навчання, ")
-    return
 
 
 @app.cell(hide_code=True)
@@ -143,7 +147,6 @@ def _():
     mo.md(r"""
     Виклик цієї функції має такий самий ефект, якби ми присвоїли аргумент параметру, а потім виконали тіло функції:
     """)
-    return
 
 
 @app.cell
@@ -151,7 +154,6 @@ def _():
     string = "Навчання, "
     print(string)
     print(string)
-    return
 
 
 @app.cell(hide_code=True)
@@ -159,14 +161,12 @@ def _():
     mo.md(r"""
     Як аргумент можна передати й змінну.
     """)
-    return
 
 
 @app.cell
 def _():
     line = "Навчання, "
     print_twice(line)
-    return
 
 
 @app.cell(hide_code=True)
@@ -174,7 +174,6 @@ def _():
     mo.md(r"""
     У цьому прикладі значення `line` присвоюється параметру `string`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -185,7 +184,6 @@ def _():
     Визначену функцію можна використовувати всередині іншої функції.
     Щоб це показати, створимо функції, які повторюють текст.
     """)
-    return
 
 
 @app.function
@@ -198,7 +196,6 @@ def _():
     mo.md(r"""
     За допомогою цієї функції повторимо перший рядок:
     """)
-    return
 
 
 @app.cell
@@ -213,7 +210,6 @@ def _():
     mo.md(r"""
     Щоб показати перші два рядки, визначимо нову функцію, яка використовує `repeat`.
     """)
-    return
 
 
 @app.cell
@@ -230,13 +226,11 @@ def _():
     mo.md(r"""
     Тепер викличмо її.
     """)
-    return
 
 
 @app.cell
 def _(first_two_lines):
     first_two_lines()
-    return
 
 
 @app.cell(hide_code=True)
@@ -244,7 +238,6 @@ def _():
     mo.md(r"""
     Щоб показати ще кілька рядків, визначимо іншу функцію, яка також використовує `repeat`.
     """)
-    return
 
 
 @app.cell
@@ -260,7 +253,6 @@ def _(spam):
 @app.cell
 def _(last_three_lines):
     last_three_lines()
-    return
 
 
 @app.cell(hide_code=True)
@@ -268,7 +260,6 @@ def _():
     mo.md(r"""
     Нарешті, об'єднаємо все у функцію, яка показує весь приклад.
     """)
-    return
 
 
 @app.cell
@@ -283,7 +274,6 @@ def _(first_two_lines, last_three_lines):
 @app.cell
 def _(print_verse):
     print_verse()
-    return
 
 
 @app.cell(hide_code=True)
@@ -295,7 +285,6 @@ def _():
     Звісно, можна було б обійтися меншою кількістю функцій.
     Мета прикладу — показати, як функції працюють разом.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -306,14 +295,12 @@ def _():
     Щоб показати більше одного куплету, можна скористатися інструкцією `for`.
     Ось простий приклад:
     """)
-    return
 
 
 @app.cell
 def _():
     for counter_value in range(2):
         print(counter_value)
-    return
 
 
 @app.cell(hide_code=True)
@@ -333,7 +320,6 @@ def _():
 
     Ось як циклом `for` повторити приклад двічі:
     """)
-    return
 
 
 @app.cell
@@ -342,7 +328,6 @@ def _(print_verse):
         print("Куплет", verse_number)
         print_verse()
         print()
-    return
 
 
 @app.cell(hide_code=True)
@@ -351,7 +336,6 @@ def _():
     Цикл `for` можна помістити всередину функції.
     Наприклад, `print_n_verses` приймає параметр `n` — ціле число — і показує задану кількість куплетів.
     """)
-    return
 
 
 @app.cell
@@ -369,7 +353,6 @@ def _():
     mo.md(r"""
     У цьому прикладі ми не використовуємо `verse_index` у тілі циклу, але в заголовку все одно має бути назва змінної.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -380,7 +363,6 @@ def _():
     Змінна, створена всередині функції, є **локальною**: вона існує лише всередині цієї функції.
     Наприклад, наступна функція приймає два аргументи, об'єднує їх і двічі показує результат.
     """)
-    return
 
 
 @app.function
@@ -394,7 +376,6 @@ def _():
     mo.md(r"""
     Ось приклад її використання:
     """)
-    return
 
 
 @app.cell
@@ -411,18 +392,11 @@ def _():
     Під час виконання `cat_twice` створюється локальна змінна `cat`; після завершення функції вона зникає.
     Спробуймо показати її — отримаємо `NameError`:
     """)
-    return
 
 
 @app.cell
 def _():
-    local_name_error = ""
-    try:
-        eval("cat")
-    except NameError as error:
-        local_name_error = f"**NameError:** `{error}`"
-    mo.md(local_name_error)
-    return
+    eval("cat")
 
 
 @app.cell(hide_code=True)
@@ -432,7 +406,6 @@ def _():
     Параметри теж локальні.
     Наприклад, поза `cat_twice` не існують `part1` і `part2`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -446,10 +419,9 @@ def _():
     Кожен виклик функції зображають **кадром**: прямокутником із назвою функції зовні та її параметрами й локальними змінними всередині.
     Ось діаграма стеку для попереднього прикладу.
     """)
-    return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(line1, line2):
     stack_frames = [
         ("__main__", [("line1", repr(line1)), ("line2", repr(line2))]),
@@ -465,7 +437,6 @@ def _(line1, line2):
         for name, variables in stack_frames
     )
     mo.Html(f'<div style="max-width:38em">{frame_html}</div>')
-    return
 
 
 @app.cell(hide_code=True)
@@ -478,7 +449,6 @@ def _():
     У кадрі `print` знак питання позначає невідому нам назву параметра.
     Якщо цікаво, запитайте віртуального помічника: «Які параметри має функція `print` у Python?»
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -489,7 +459,6 @@ def _():
     Коли під час виконання функції стається помилка, Python показує назву функції, яка виконувалася, назву функції, що її викликала, і так далі вгору стеком.
     Подивімося на приклад: визначимо версію `print_twice` з помилкою — вона спробує показати `cat`, локальну змінну іншої функції.
     """)
-    return
 
 
 @app.function
@@ -503,7 +472,6 @@ def _():
     mo.md(r"""
     Тепер викличмо `cat_twice` із цією помилковою версією `print_twice`:
     """)
-    return
 
 
 @app.cell
@@ -519,7 +487,6 @@ def _(line1, line2):
     except NameError:
         traceback_text = traceback.format_exc()
     mo.md(f"```text\n{traceback_text}\n```")
-    return
 
 
 @app.cell(hide_code=True)
@@ -531,7 +498,6 @@ def _():
     Порядок функцій у traceback такий самий, як порядок кадрів на діаграмі стеку.
     Функція, яка виконувалася під час помилки, розташована внизу.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -549,7 +515,6 @@ def _():
     - Добре спроєктовані функції часто корисні в багатьох програмах.
       Написавши й перевіривши функцію, її можна використовувати повторно.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -573,7 +538,6 @@ def _():
     Якщо налагодження забирає багато часу, можливо, ви пишете надто багато коду до першої перевірки.
     Менші кроки можуть допомогти рухатися швидше.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -602,7 +566,6 @@ def _():
 
     **traceback:** список активних викликів функцій, який показується під час винятку.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -637,7 +600,6 @@ def _():
 
     Якщо якась із наступних вправ не виходить, попросіть помічника про підказку.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -647,14 +609,12 @@ def _():
 
     Напишіть функцію `print_right`, яка приймає рядок `text` і додає на початок стільки пробілів, щоб остання літера опинилася в 40-му стовпці.
     """)
-    return
 
 
 @app.cell
 def _():
     print_right_solution = None
     print_right_solution
-    return
 
 
 @app.cell(hide_code=True)
@@ -670,14 +630,12 @@ def _():
                                  Праворуч
     ```
     """)
-    return
 
 
 @app.cell
 def _():
     print_right_example = None
     print_right_example
-    return
 
 
 @app.cell(hide_code=True)
@@ -696,21 +654,18 @@ def _():
     LLLLL
     ```
     """)
-    return
 
 
 @app.cell
 def _():
     triangle_solution = None
     triangle_solution
-    return
 
 
 @app.cell
 def _():
     triangle_example = None
     triangle_example
-    return
 
 
 @app.cell(hide_code=True)
@@ -728,21 +683,18 @@ def _():
     HHHHH
     ```
     """)
-    return
 
 
 @app.cell
 def _():
     rectangle_solution = None
     rectangle_solution
-    return
 
 
 @app.cell
 def _():
     rectangle_example = None
     rectangle_example
-    return
 
 
 @app.cell(hide_code=True)
@@ -756,21 +708,18 @@ def _():
     Напишіть функцію `bottle_verse`, яка приймає число й показує куплет, що починається з цієї кількості пляшок.
     Спершу можна створити функції для першого, другого й останнього рядків, а потім використати їх у `bottle_verse`.
     """)
-    return
 
 
 @app.cell
 def _():
     bottle_helper_solution = None
     bottle_helper_solution
-    return
 
 
 @app.cell
 def _():
     bottle_verse_solution = None
     bottle_verse_solution
-    return
 
 
 @app.cell(hide_code=True)
@@ -778,14 +727,12 @@ def _():
     mo.md(r"""
     Після визначення функції викличте її, щоб показати перший куплет:
     """)
-    return
 
 
 @app.cell
 def _():
     bottle_verse_example = None
     bottle_verse_example
-    return
 
 
 @app.cell(hide_code=True)
@@ -794,14 +741,12 @@ def _():
     Щоб показати всю пісню, можна використати цикл `for`, який відраховує від `99` до `1`.
     Поки що не обов'язково повністю розуміти цей приклад: цикли `for` і функцію `range` ми докладніше розглянемо пізніше.
     """)
-    return
 
 
 @app.cell
 def _():
     bottle_countdown_example = None
     bottle_countdown_example
-    return
 
 
 @app.cell(hide_code=True)
@@ -814,8 +759,16 @@ def _():
     Ліцензія на код: [MIT License](https://mit-license.org/).
 
     Ліцензія на текст і цей переклад: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+    Український переклад і адаптація для Marimo: SGo-Go.
+
+    [![Оригінал](https://img.shields.io/badge/ThinkPython-original-1565C0?style=for-the-badge&logo=jupyter&logoColor=white)](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap03.ipynb)
+
+    [![Зміст книги "Думай на Python"](https://img.shields.io/badge/ThinkPython-Зміст-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html)
+
+    [![Попередній розділ](https://img.shields.io/badge/ThinkPython-prev-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_02.py/wasm)
+    [![Наступний розділ](https://img.shields.io/badge/ThinkPython-next-1565C0?style=for-the-badge&logo=python&logoColor=white)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_04.py/wasm)
     """)
-    return
 
 
 if __name__ == "__main__":
