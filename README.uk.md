@@ -2,6 +2,15 @@
 
 [English](README.md) | [Українська](README.uk.md)
 
+<div align="center">
+
+[![Health check](https://github.com/SGo-Go/ThinkPython-uk/actions/workflows/health-check.yml/badge.svg)](https://github.com/SGo-Go/ThinkPython-uk/actions/workflows/health-check.yml)
+[![Issues](https://img.shields.io/github/issues/SGo-Go/ThinkPython-uk)](https://github.com/SGo-Go/ThinkPython-uk/issues)
+[![Last commit](https://img.shields.io/github/last-commit/SGo-Go/ThinkPython-uk)](https://github.com/SGo-Go/ThinkPython-uk/commits)
+[![License](https://img.shields.io/github/license/SGo-Go/ThinkPython-uk)](LICENSE)
+
+</div>
+
 Неофіційний український переклад і адаптація *Think Python*, 3-го видання, у форматі інтерактивних ноутбуків [Marimo](https://marimo.io/) для [CS00](https://sgo-go.github.io/cs00/).
 
 Автор оригінальної книжки — Allen B. Downey. Оригінал доступний [для читання онлайн](https://allendowney.github.io/ThinkPython/) та у [вихідному репозиторії](https://github.com/AllenDowney/ThinkPython/tree/v3).

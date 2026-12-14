@@ -1,0 +1,23 @@
+name: Health check
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: uv run --no-project --with "pytest>=8.0" pytest
