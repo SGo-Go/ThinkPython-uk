@@ -298,12 +298,7 @@ def _():
 
 @app.cell
 def _(z):
-    uninitialized_error = ""
-    try:
-        _ = z + 1
-    except NameError:
-        uninitialized_error = "NameError: спершу змінну `z` потрібно ініціалізувати"
-    mo.md(uninitialized_error)
+    _ = z + 1 # exception NameError
 
 
 @app.cell(hide_code=True)

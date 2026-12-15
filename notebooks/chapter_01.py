@@ -279,15 +279,12 @@ def _():
     """)
 
 
-@app.cell
-def _():
-    function_syntax_error = ""
-    try:
-        compile("abs 42", "<приклад>", "eval")
-    except SyntaxError as error:
-        function_syntax_error = f"**SyntaxError:** `{error.msg}`"
-    mo.md(function_syntax_error)
-
+app._unparsable_cell(
+    r"""
+    abs 42
+    """,
+    name="_",
+)
 
 @app.cell(hide_code=True)
 def _():

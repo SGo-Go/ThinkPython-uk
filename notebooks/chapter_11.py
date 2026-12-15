@@ -347,12 +347,7 @@ def _():
 
 @app.cell
 def _():
-    unpacking_error = ""
-    try:
-        _first, _second = 1, 2, 3
-    except ValueError:
-        unpacking_error = "ValueError: кількість значень не відповідає кількості змінних"
-    mo.md(unpacking_error)
+    _first, _second = 1, 2, 3 # exception ValueError
 
 
 @app.cell(hide_code=True)
@@ -509,13 +504,7 @@ def _():
 @app.cell
 def _():
     division_tuple = (7, 3)
-    unpacking_type_error = ""
-    try:
-        divmod(division_tuple)
-    except TypeError:
-        unpacking_type_error = "TypeError: передано один аргумент замість двох"
-    mo.md(unpacking_type_error)
-    return (division_tuple,)
+    divmod(division_tuple) # exception TypeError
 
 
 @app.cell(hide_code=True)

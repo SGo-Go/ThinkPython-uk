@@ -476,17 +476,11 @@ def _():
 
 @app.cell
 def _(line1, line2):
-    traceback_text = ""
-    try:
+    def cat_twice_with_error(part1, part2):
+        cat = part1 + part2
+        print_twice_with_error(cat)
 
-        def cat_twice_with_error(part1, part2):
-            cat = part1 + part2
-            print_twice_with_error(cat)
-
-        cat_twice_with_error(line1, line2)
-    except NameError:
-        traceback_text = traceback.format_exc()
-    mo.md(f"```text\n{traceback_text}\n```")
+    cat_twice_with_error(line1, line2) # exception NameError
 
 
 @app.cell(hide_code=True)

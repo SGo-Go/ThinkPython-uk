@@ -167,12 +167,7 @@ def _():
 
 @app.cell
 def _(area):
-    local_variable_error = ""
-    try:
-        area
-    except NameError:
-        local_variable_error = "NameError: змінна `area` локальна для функції"
-    mo.md(local_variable_error)
+    area # exception NameError
 
 
 @app.cell(hide_code=True)
@@ -775,12 +770,7 @@ def _():
 
 @app.cell
 def _():
-    recursion_failure = ""
-    try:
-        factorial_recursive(1.5)
-    except RecursionError:
-        recursion_failure = "RecursionError: рекурсія не досягла базового випадку"
-    mo.md(recursion_failure)
+    factorial_recursive(1.5) # exception RecursionError
 
 
 @app.cell(hide_code=True)

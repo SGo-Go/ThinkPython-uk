@@ -410,12 +410,8 @@ def _():
 
 @app.cell
 def _():
-    remove_error = ""
-    try:
-        ["a", "b", "c"].remove("d")
-    except ValueError:
-        remove_error = "ValueError: елемента немає у списку"
-    mo.md(remove_error)
+    ["a", "b", "c"].remove("d") # exception ValueError
+
 
 
 @app.cell(hide_code=True)
@@ -845,12 +841,7 @@ def _():
 
 @app.cell
 def _(mistaken_list):
-    attribute_error_message = ""
-    try:
-        mistaken_list.remove(2)
-    except AttributeError:
-        attribute_error_message = "AttributeError: об'єкт NoneType не має методу remove"
-    mo.md(attribute_error_message)
+    mistaken_list.remove(2) # exception AttributeError
 
 
 @app.cell(hide_code=True)

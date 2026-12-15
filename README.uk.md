@@ -17,8 +17,8 @@
 
 ## Розділи
 
-| Розділ | Тема | Відкрити в MoLab |
-| --- | --- | --- |
+|  | Розділ | Тема | Відкрити в MoLab |
+| --- | --- | --- | --- |
 | 1 | Програмування як спосіб мислити | Значення, арифметика, типи й вирази | [![Відкрити в Marimo](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_01.py/wasm) |
 | 2 | Змінні та інструкції | Змінні, присвоювання, імпорти й виведення | [![Відкрити в Marimo](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_02.py/wasm) |
 | 3 | Функції | Визначення й виклик функцій, цикли та налагодження | [![Відкрити в Marimo](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/SGo-Go/ThinkPython-uk/blob/main/notebooks/chapter_03.py/wasm) |

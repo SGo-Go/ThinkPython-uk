@@ -666,12 +666,7 @@ def _():
 
 @app.cell
 def _():
-    recursion_error = ""
-    try:
-        recurse_forever()
-    except RecursionError as error:
-        recursion_error = f"{type(error).__name__}: межу рекурсії перевищено"
-    mo.md(recursion_error)
+    recurse_forever() # exception RecurionError
 
 
 @app.cell(hide_code=True)
@@ -755,12 +750,7 @@ def _():
 
 @app.cell
 def _(speed_input):
-    conversion_error = ""
-    try:
-        int(speed_input.value)
-    except ValueError as error:
-        conversion_error = f"**ValueError:** `{error}`"
-    mo.md(conversion_error or f"Ціле число: `{int(speed_input.value)}`")
+    int(speed_input.value) # exception ValueError
 
 
 @app.cell(hide_code=True)
@@ -788,12 +778,7 @@ def _():
 
 @app.cell
 def _():
-    indentation_error = ""
-    try:
-        compile("x = 5\n y = 6", "<приклад>", "exec")
-    except IndentationError as error:
-        indentation_error = f"**IndentationError:** рядок {error.lineno}: `{error.msg}`"
-    mo.md(indentation_error)
+    compile("x = 5\n y = 6", "<приклад>", "exec") # exception IndentationError
 
 
 @app.cell(hide_code=True)
@@ -812,15 +797,10 @@ def _():
 
 @app.cell
 def _():
-    ratio_error = ""
-    try:
-        numerator = 9
-        denominator = 10
-        ratio = numerator // denominator
-        _ = 10 * math.log10(ratio)
-    except ValueError as error:
-        ratio_error = f"**ValueError:** `{error}` (ratio дорівнює нулю)"
-    mo.md(ratio_error)
+    numerator = 9
+    denominator = 10
+    ratio = numerator // denominator
+    _ = 10 * math.log10(ratio)# exception ValueError
 
 
 @app.cell(hide_code=True)

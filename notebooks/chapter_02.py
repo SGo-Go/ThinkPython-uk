@@ -185,15 +185,12 @@ def _():
     """)
 
 
-@app.cell
-def _():
-    variable_name_error_1 = ""
-    try:
-        compile("million! = 1000000", "<приклад>", "exec")
-    except SyntaxError as error:
-        variable_name_error_1 = f"**SyntaxError:** `{error.msg}`"
-    mo.md(variable_name_error_1)
-
+app._unparsable_cell(
+    r"""
+    million! = 1000000
+    """,
+    name="_",
+)
 
 @app.cell(hide_code=True)
 def _():
@@ -546,12 +543,7 @@ def _():
 
 @app.cell
 def _():
-    wrong_argument_type = ""
-    try:
-        math.sqrt("123")
-    except TypeError as error:
-        wrong_argument_type = f"**TypeError:** `{error}`"
-    mo.md(wrong_argument_type)
+    math.sqrt("123") # exception TypeError
 
 
 @app.cell(hide_code=True)
