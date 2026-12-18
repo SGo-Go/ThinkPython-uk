@@ -1,0 +1,59 @@
+# Copyright (C) 2026 SGo-Go. All rights reserved.
+references:
+  - id: downey-2024-think-python
+    type: book
+    title: "Think Python: How to Think Like a Computer Scientist"
+    language: en
+    author:
+      - family: Downey
+        given: Allen B.
+    edition: "3"
+    publisher: "O'Reilly Media"
+    issued: 2024
+    ISBN: "9781098155438"
+    abstract: "A gentle, free-to-read introduction to programming with Python for complete beginners."
+    URL: "https://allendowney.github.io/ThinkPython/"
+
+  - id: downey-2026-think-python-uk
+    type: webpage
+    title: "Думай на Python: як мислити як фахівець з інформатики"
+    language: uk
+    author:
+      - family: Дауні
+        given: Аллен Б.
+    publisher: SGo-Go
+    issued: 2026
+    URL: "https://sgo-go.github.io/cs00/assets/downey-2024-think-python-uk/downey-2024-think-python-uk.html"
+    abstract: >-
+      Неофіційний український переклад і адаптація Think Python, 3-го видання, у форматі інтерактивних ноутбуків Marimo.
+    keyword:
+      - програмування
+      - Python
+      - програмування для початківців
+      - функції
+      - структури даних
+
+  - id: mit-ocw-6-0001-fall-2016
+    type: webpage
+    title: "6.0001 Introduction to Computer Science and Programming in Python"
+    author:
+      - family: Bell
+        given: Ana
+      - family: Grimson
+        given: Eric
+      - family: Guttag
+        given: John
+    publisher: MIT OpenCourseWare
+    issued: 2016
+    URL: "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+    abstract: >-
+      Intended for students with little or no programming experience, the course introduces how computation can help solve
+      problems and aims to build students' confidence in programming.
+    note: >-
+      Undergraduate course. Department: Electrical Engineering and Computer Science. Instructors: Ana Bell, Eric Grimson,
+      and John Guttag.
+    keyword:
+      - Engineering
+      - Computer Science
+      - Algorithms and Data Structures
+      - Programming Languages
